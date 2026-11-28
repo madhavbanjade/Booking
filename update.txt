@@ -8,3 +8,5 @@ convert images and assets in webp fromat
 
 
 email message to customer
+
+check performance optimization as well and make it faster

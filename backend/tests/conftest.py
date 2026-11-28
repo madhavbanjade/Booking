@@ -5,6 +5,10 @@ os.environ["DATABASE_URL"] = "sqlite://"
 os.environ["SECRET_KEY"] = "test-secret-key-for-pytest-only-0123456789"
 os.environ["TURNSTILE_SECRET_KEY"] = ""
 os.environ["ADMIN_NOTIFY_EMAIL"] = "owner@example.com"
+# Never use the real .env services in tests (env vars override the .env file).
+for _key in ("CLOUDINARY_CLOUD_NAME", "CLOUDINARY_API_KEY", "CLOUDINARY_API_SECRET",
+             "SMTP_USERNAME", "SMTP_PASSWORD"):
+    os.environ[_key] = ""
 
 import pytest
 from fastapi.testclient import TestClient

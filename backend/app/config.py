@@ -12,7 +12,8 @@ class Settings(BaseSettings):
     secret_key: str
 
     # Frontend (used for CORS and for links inside emails)
-    frontend_url: str = "http://localhost:3000"
+    frontend_url: str = "http://localhost:3000"  # customer website
+    admin_url: str = "http://localhost:3001"  # admin dashboard (allowed by CORS too)
 
     # Login cookie
     access_token_expire_minutes: int = 60 * 24 * 7  # 7 days
