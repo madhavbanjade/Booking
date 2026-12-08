@@ -1,0 +1,519 @@
+{
+  "identity": {
+    "name": "BuildCo",
+    "initials": "BC",
+    "tagline": "Built with care. Managed with clarity. Made for the way Australians live and work.",
+    "phone": "1300 284 532",
+    "email": "hello@buildco.com.au",
+    "address": "24 Builder Street, Richmond VIC",
+    "hours": "Mon–Fri, 7:00 am–5:00 pm",
+    "location_caption": "BuildCo Head Office · Richmond VIC",
+    "legal_line": "ABN 00 000 000 000 · Licence DB-U 00000"
+  },
+  "sections": {
+    "home_hero": {
+      "eyebrow": "Licensed builders. 15+ years.",
+      "title": "We build homes you’ll love living in.",
+      "description": "Quality construction, reliable timelines and transparent pricing—from first conversation to final handover."
+    },
+    "home_services": {
+      "eyebrow": "Our expertise",
+      "title": "What we build",
+      "description": "From a small repair to a complete transformation, the same care, communication and craftsmanship goes into every BuildCo project."
+    },
+    "home_about": {
+      "eyebrow": "About us",
+      "title": "Good building starts with good relationships.",
+      "description": "BuildCo is a Melbourne-based construction company delivering thoughtful residential and commercial projects across Victoria.\n\nWe combine experienced trades, practical project management and straightforward communication so the process feels as considered as the finished result."
+    },
+    "home_difference": {
+      "eyebrow": "The BuildCo difference",
+      "title": "Built properly. Managed professionally.",
+      "description": "Clear expectations, reliable people and workmanship we are proud to stand behind."
+    },
+    "home_history": {
+      "eyebrow": "Company history",
+      "title": "Our journey",
+      "description": "Built one honest project, one lasting relationship and one milestone at a time."
+    },
+    "home_team": {
+      "eyebrow": "Our team",
+      "title": "Meet the people behind your build",
+      "description": "Builders, planners, designers and problem-solvers who care deeply about the details."
+    },
+    "home_work": {
+      "eyebrow": "Recent work",
+      "title": "Projects made for real life",
+      "description": "A selection of renovations, extensions, roof projects and commercial spaces."
+    },
+    "home_process": {
+      "eyebrow": "Simple from the start",
+      "title": "How booking works",
+      "description": ""
+    },
+    "home_faq": {
+      "eyebrow": "Common questions",
+      "title": "Everything you need to know",
+      "description": "Still have a question? Our team is happy to talk through your project."
+    },
+    "home_cta": {
+      "eyebrow": "Let’s build something lasting",
+      "title": "Ready to start your project?",
+      "description": "Tell us what you are planning and we’ll arrange a free initial conversation."
+    },
+    "services": {
+      "eyebrow": "Our services",
+      "title": "Built around your project.",
+      "description": "From urgent roof repairs to complete new homes, our team brings the right people and process together."
+    },
+    "service_detail": {
+      "eyebrow": "How we can help",
+      "title": "Practical advice. Quality delivery.",
+      "description": ""
+    },
+    "service_booking": {
+      "eyebrow": "Free initial consultation",
+      "title": "Book this service",
+      "description": "Choose a preferred date and our team will confirm your appointment."
+    },
+    "about": {
+      "eyebrow": "About BuildCo",
+      "title": "A better building experience, from day one.",
+      "description": "We bring practical thinking, skilled people and honest communication to every project."
+    },
+    "story": {
+      "eyebrow": "Our story",
+      "title": "Built on trust, not shortcuts.",
+      "description": "BuildCo began in 2009 with two builders, one ute and a simple idea: clients deserve to understand what is happening on their project.\n\nToday, our team delivers homes, renovations, roofing and commercial work across Melbourne while staying true to the same hands-on approach."
+    },
+    "values": {
+      "eyebrow": "What guides us",
+      "title": "Our mission and values",
+      "description": ""
+    },
+    "team": {
+      "eyebrow": "Our people",
+      "title": "The team behind BuildCo",
+      "description": ""
+    },
+    "reviews": {
+      "eyebrow": "Client stories",
+      "title": "Trusted by homeowners and businesses.",
+      "description": "Real feedback from people who trusted BuildCo with their homes, workplaces and important projects."
+    },
+    "contact": {
+      "eyebrow": "Contact us",
+      "title": "Let’s talk about your project.",
+      "description": "Share a few details and our friendly team will get back to you within one business day."
+    },
+    "contact_intro": {
+      "eyebrow": "Get in touch",
+      "title": "Start with a conversation.",
+      "description": "Whether you have drawings ready or are only beginning to explore an idea, we can help you understand the next practical step."
+    }
+  },
+  "images": {
+    "home_background": "/images/hero-golden-hour.webp",
+    "home_foreground": "/images/crew-on-site.webp",
+    "home_accent": "/images/timber-framing.webp",
+    "home_about_accent": "/images/home-exterior.webp",
+    "about_background": "/images/crew-on-site.webp",
+    "about_story": "/images/timber-framing.webp"
+  },
+  "inspection_label": "Free site inspection",
+  "experience": {
+    "id": "experience",
+    "value": "15+",
+    "label": "years of experience"
+  },
+  "metrics": [
+    {
+      "id": "projects",
+      "value": "500+",
+      "label": "projects delivered"
+    },
+    {
+      "id": "rating",
+      "value": "4.9",
+      "label": "average rating"
+    },
+    {
+      "id": "insurance",
+      "value": "100%",
+      "label": "fully insured"
+    }
+  ],
+  "credentials": [
+    "Registered Building Practitioner",
+    "Master Builders Member",
+    "Fully Insured",
+    "VBA Licensed"
+  ],
+  "home_checklist": [
+    "Licensed and fully insured",
+    "Fixed, written quotes",
+    "Trusted local trades",
+    "Clean, considerate sites"
+  ],
+  "service_inclusions": [
+    "Detailed site consultation",
+    "Fixed written scope and quote",
+    "Dedicated project manager",
+    "Final quality inspection"
+  ],
+  "differences": [
+    {
+      "id": "quality",
+      "title": "Quality workmanship",
+      "description": "Experienced trades and careful quality checks at every stage."
+    },
+    {
+      "id": "delivery",
+      "title": "On-time delivery",
+      "description": "Realistic programs, proactive coordination and honest updates."
+    },
+    {
+      "id": "prices",
+      "title": "Transparent pricing",
+      "description": "Detailed scopes and clear conversations before work begins."
+    },
+    {
+      "id": "support",
+      "title": "Warranty & aftercare",
+      "description": "Practical support that continues well beyond handover."
+    }
+  ],
+  "milestones": [
+    {
+      "id": "begins",
+      "title": "BuildCo begins",
+      "description": "Two builders, one ute and a shared belief that construction could feel more transparent.",
+      "year": "2009"
+    },
+    {
+      "id": "commercial",
+      "title": "First commercial project",
+      "description": "Our residential reputation opened the door to a major local hospitality fitout.",
+      "year": "2012"
+    },
+    {
+      "id": "growth",
+      "title": "Team grows to 20",
+      "description": "More capability in-house meant tighter quality control and more reliable programs.",
+      "year": "2015"
+    },
+    {
+      "id": "recognition",
+      "title": "Industry recognition",
+      "description": "Awarded for residential renovation excellence and considerate site management.",
+      "year": "2018"
+    },
+    {
+      "id": "home-base",
+      "title": "A new home base",
+      "description": "We opened our Richmond workshop and head office to support a growing pipeline.",
+      "year": "2021"
+    },
+    {
+      "id": "milestone",
+      "title": "500 projects completed",
+      "description": "A milestone built on repeat clients, referrals and the work of an exceptional team.",
+      "year": "2025"
+    }
+  ],
+  "values": [
+    {
+      "id": "clarity",
+      "title": "Clarity",
+      "description": "Clear scopes, honest advice and no avoidable surprises."
+    },
+    {
+      "id": "craft",
+      "title": "Craft",
+      "description": "Skilled work, considered details and standards we stand behind."
+    },
+    {
+      "id": "care",
+      "title": "Care",
+      "description": "Respect for your home, your time and the trust you place in us."
+    }
+  ],
+  "process": [
+    {
+      "id": "choose-service",
+      "title": "Choose a service",
+      "description": "Tell us what you need help with."
+    },
+    {
+      "id": "create-account",
+      "title": "Create your account",
+      "description": "Register and verify your email."
+    },
+    {
+      "id": "choose-time",
+      "title": "Pick a date and time",
+      "description": "Choose a preferred appointment."
+    },
+    {
+      "id": "confirmation",
+      "title": "We confirm your visit",
+      "description": "Our team reviews and confirms."
+    }
+  ],
+  "questions": [
+    {
+      "id": "quotes",
+      "title": "Do you provide fixed quotes?",
+      "description": "Yes. After a site inspection and scope review, we provide a detailed written quote that explains inclusions, allowances and exclusions."
+    },
+    {
+      "id": "timeframes",
+      "title": "How long will my project take?",
+      "description": "Timeframes depend on scope and approvals. We provide a clear project program before work begins and keep you updated throughout."
+    },
+    {
+      "id": "permits",
+      "title": "Can you help with permits and approvals?",
+      "description": "Yes. We can coordinate planning, building permits, engineering and relevant consultants as part of your project."
+    },
+    {
+      "id": "payments",
+      "title": "How are payments structured?",
+      "description": "Payments are made manually against agreed progress milestones. We do not request full payment upfront."
+    },
+    {
+      "id": "warranty",
+      "title": "What warranty do you provide?",
+      "description": "Our work is covered by the relevant statutory warranties, and our team remains available for practical aftercare."
+    },
+    {
+      "id": "service-area",
+      "title": "Which areas do you service?",
+      "description": "We work across metropolitan Melbourne and selected regional areas. Contact us to confirm your suburb."
+    }
+  ],
+  "team": [
+    {
+      "id": "jack-morgan",
+      "name": "Jack Morgan",
+      "role": "Director",
+      "image": "/images/team-01.webp",
+      "bio": "A hands-on registered builder who still enjoys walking every important site milestone.",
+      "visible": true
+    },
+    {
+      "id": "sarah-collins",
+      "name": "Sarah Collins",
+      "role": "Site Manager",
+      "image": "/images/team-02.webp",
+      "bio": "Known for calm sites, clear sequencing and an uncompromising eye for safe work.",
+      "visible": true
+    },
+    {
+      "id": "daniel-nguyen",
+      "name": "Daniel Nguyen",
+      "role": "Project Manager",
+      "image": "/images/team-03.webp",
+      "bio": "Keeps clients informed and every decision moving from contract to handover.",
+      "visible": true
+    },
+    {
+      "id": "emily-hart",
+      "name": "Emily Hart",
+      "role": "Estimator",
+      "image": "/images/team-04.webp",
+      "bio": "Turns drawings and ideas into transparent, detailed scopes with fewer surprises.",
+      "visible": true
+    },
+    {
+      "id": "liam-parker",
+      "name": "Liam Parker",
+      "role": "Lead Carpenter",
+      "image": "/images/team-06.webp",
+      "bio": "A meticulous carpenter who brings warmth and craft to every residential project.",
+      "visible": true
+    },
+    {
+      "id": "noah-williams",
+      "name": "Noah Williams",
+      "role": "Electrician",
+      "image": "/images/team-07.webp",
+      "bio": "Makes lighting, power and smart-home details practical, safe and beautifully resolved.",
+      "visible": true
+    },
+    {
+      "id": "mia-chen",
+      "name": "Mia Chen",
+      "role": "Interior Designer",
+      "image": "/images/team-08.webp",
+      "bio": "Balances material, light and function to create homes that feel naturally yours.",
+      "visible": true
+    },
+    {
+      "id": "olivia-bennett",
+      "name": "Olivia Bennett",
+      "role": "Customer Care",
+      "image": "/images/team-05.webp",
+      "bio": "The friendly first call who keeps appointments, updates and questions organised.",
+      "visible": true
+    }
+  ],
+  "projects": [
+    {
+      "id": "port-melbourne-offices",
+      "title": "Port Melbourne Offices",
+      "category": "Commercial",
+      "location": "Port Melbourne",
+      "image": "/images/project-commercial.webp",
+      "visible": true
+    },
+    {
+      "id": "carlton-brick",
+      "title": "Carlton Brick Restoration",
+      "category": "Roofing",
+      "location": "Carlton",
+      "image": "/images/project-brick.webp",
+      "visible": true
+    },
+    {
+      "id": "hawthorn-family",
+      "title": "Hawthorn Family Kitchen",
+      "category": "Kitchens",
+      "location": "Hawthorn",
+      "image": "/images/project-bathroom.webp",
+      "visible": true
+    },
+    {
+      "id": "williamstown-extension",
+      "title": "Williamstown Rear Extension",
+      "category": "Extensions",
+      "location": "Williamstown",
+      "image": "/images/home-exterior.webp",
+      "visible": true
+    },
+    {
+      "id": "southbank-studio",
+      "title": "Southbank Studio Fitout",
+      "category": "Commercial",
+      "location": "Southbank",
+      "image": "/images/commercial-building.webp",
+      "visible": true
+    },
+    {
+      "id": "richmond-roof",
+      "title": "Richmond Roof Renewal",
+      "category": "Roofing",
+      "location": "Richmond",
+      "image": "/images/roof-repair.webp",
+      "visible": true
+    },
+    {
+      "id": "brighton-kitchen",
+      "title": "Brighton Entertainer Kitchen",
+      "category": "Kitchens",
+      "location": "Brighton",
+      "image": "/images/kitchen-renovation.webp",
+      "visible": true
+    },
+    {
+      "id": "hampton-light-house",
+      "title": "Hampton Light House",
+      "category": "Extensions",
+      "location": "Hampton",
+      "image": "/images/project-extension.webp",
+      "visible": true
+    }
+  ],
+  "reviews": [
+    {
+      "id": "ethan-walker",
+      "name": "Ethan Walker",
+      "location": "Carlton",
+      "service": "Commercial Fitout",
+      "category": "Commercial",
+      "quote": "They worked around our trading hours and handed over a polished fitout on schedule with no drama.",
+      "rating": 5,
+      "visible": true
+    },
+    {
+      "id": "olivia-bennett",
+      "name": "Olivia Bennett",
+      "location": "Hawthorn",
+      "service": "Custom Home",
+      "category": "Residential",
+      "quote": "Transparent, responsive and genuinely invested in the outcome. We would build with the team again.",
+      "rating": 5,
+      "visible": true
+    },
+    {
+      "id": "noah-patel",
+      "name": "Noah Patel",
+      "location": "South Yarra",
+      "service": "Bathroom Renovation",
+      "category": "Renovations",
+      "quote": "Professional from the first inspection to the final clean. Every finish feels considered and beautifully done.",
+      "rating": 5,
+      "visible": true
+    },
+    {
+      "id": "mia-thompson",
+      "name": "Mia Thompson",
+      "location": "Williamstown",
+      "service": "Home Extension",
+      "category": "Extensions",
+      "quote": "We always knew what was happening next. The new living area feels like it was part of the original house.",
+      "rating": 5,
+      "visible": true
+    },
+    {
+      "id": "liam-nguyen",
+      "name": "Liam Nguyen",
+      "location": "Richmond",
+      "service": "Roof Repair",
+      "category": "Roofing",
+      "quote": "The quote was clear, the crew arrived when promised and the leak was properly fixed before the next storm.",
+      "rating": 5,
+      "visible": true
+    },
+    {
+      "id": "charlotte-wilson",
+      "name": "Charlotte Wilson",
+      "location": "Brighton",
+      "service": "Kitchen Renovation",
+      "category": "Kitchens",
+      "quote": "BuildCo listened carefully, kept the site tidy and delivered a kitchen that works even better than we imagined.",
+      "rating": 5,
+      "visible": true
+    }
+  ],
+  "ratings": {
+    "label": "Client reviews",
+    "average": 4.9,
+    "caption": "Based on 120 verified reviews",
+    "distribution": [
+      92,
+      6,
+      2,
+      0,
+      0
+    ]
+  },
+  "filters": {
+    "services": [
+      "Residential",
+      "Commercial",
+      "Renovations"
+    ],
+    "work": [
+      "Kitchens",
+      "Roofing",
+      "Extensions",
+      "Commercial"
+    ],
+    "reviews": [
+      "Renovations",
+      "Roofing",
+      "Kitchens"
+    ]
+  }
+}

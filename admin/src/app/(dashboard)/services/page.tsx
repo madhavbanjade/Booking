@@ -5,7 +5,8 @@ import { AlertTriangle, CheckCircle2, HardHat, ImagePlus, Info, LoaderCircle, Pe
 import Image from "next/image";
 import { toast } from "sonner";
 import { fetchAPI } from "@/src/utils/apiService";
-import type { Service } from "@/src/utils/types";
+import { websiteImagePreview } from "@/src/lib/website";
+import type { WebsiteService as Service } from "@/src/lib/website";
 import { Button } from "@/src/components/ui/button";
 import { Input } from "@/src/components/ui/input";
 import { Textarea } from "@/src/components/ui/textarea";
@@ -15,10 +16,21 @@ import { Skeleton } from "@/src/components/ui/skeleton";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/src/components/ui/dialog";
 
 type ServiceTab = "all" | "active" | "hidden";
-type ServiceForm = { title: string; description: string; is_active: boolean };
+type ServiceForm = {
+  title: string;
+  description: string;
+  is_active: boolean;
+  slug: string;
+  category: string;
+  detail: string;
+  featured: boolean;
+  featured_order: string;
+};
 type UploadResponse = { url: string };
 
-const EMPTY_FORM: ServiceForm = { title: "", description: "", is_active: true };
+const EMPTY_FORM: ServiceForm = {
+  title: "", description: "", is_active: true, slug: "", category: "", detail: "", featured: false, featured_order: "",
+};
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
@@ -72,7 +84,16 @@ export default function ServicesPage() {
 
   function openEdit(service: Service) {
     setEditing(service);
-    setForm({ title: service.title, description: service.description, is_active: service.is_active });
+    setForm({
+      title: service.title,
+      description: service.description,
+      is_active: service.is_active,
+      slug: service.slug ?? "",
+      category: service.category ?? "",
+      detail: service.detail ?? "",
+      featured: service.featured ?? false,
+      featured_order: service.featured_order?.toString() ?? "",
+    });
     setImageUrl(service.image_url);
     setImagePreview(service.image_url);
     setFileName("");
@@ -137,7 +158,17 @@ export default function ServicesPage() {
     if (uploading || (fileName && !imageUrl)) return;
 
     setSaving(true);
-    const payload = { title, description, image_url: imageUrl, is_active: form.is_active };
+    const payload = {
+      title,
+      description,
+      image_url: imageUrl?.trim() || null,
+      is_active: form.is_active,
+      slug: form.slug.trim() || null,
+      category: form.category.trim() || null,
+      detail: form.detail.trim() || null,
+      featured: form.featured,
+      featured_order: form.featured_order === "" ? null : Number(form.featured_order),
+    };
     const response = editing
       ? await fetchAPI<Service>({ endPoint: `admin/services/${editing.id}`, method: "PATCH", data: payload })
       : await fetchAPI<Service>({ endPoint: "admin/services", method: "POST", data: payload });
@@ -216,7 +247,7 @@ export default function ServicesPage() {
               <div className="relative h-40 overflow-hidden bg-slate-100">
                 {service.image_url ? (
                   // Service images are supplied by the admin upload endpoint.
-                  <Image src={service.image_url} alt={service.title} fill unoptimized sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw" className="object-cover" />
+                  <Image src={websiteImagePreview(service.image_url) ?? service.image_url} alt={service.title} fill unoptimized sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw" className="object-cover" />
                 ) : (
                   <div className="flex size-full items-center justify-center text-slate-400"><HardHat className="size-10" /></div>
                 )}
@@ -270,11 +301,48 @@ export default function ServicesPage() {
                 <div className="flex justify-between text-xs text-muted-foreground"><span>Minimum 10 characters</span><span>{form.description.length} / 500</span></div>
               </div>
 
+              <fieldset className="space-y-3 rounded-lg border p-4">
+                <legend className="px-1 text-sm font-semibold">Website presentation</legend>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <label className="grid gap-1.5 text-sm font-medium">
+                    URL slug
+                    <Input pattern="[a-z][a-z0-9]*(?:-[a-z0-9]+)*" maxLength={150} placeholder="roof-repair" value={form.slug} onChange={(event) => setForm({ ...form, slug: event.target.value })} />
+                  </label>
+                  <label className="grid gap-1.5 text-sm font-medium">
+                    Category
+                    <Input maxLength={80} placeholder="Roofing" value={form.category} onChange={(event) => setForm({ ...form, category: event.target.value })} />
+                  </label>
+                </div>
+                <label className="grid gap-1.5 text-sm font-medium">
+                  Service detail
+                  <Textarea maxLength={4000} rows={3} value={form.detail} onChange={(event) => setForm({ ...form, detail: event.target.value })} />
+                </label>
+                <div className="flex flex-wrap items-end gap-4">
+                  <div className="flex items-center gap-2 py-1">
+                    <Switch id="service-featured" checked={form.featured} onCheckedChange={(checked) => setForm({ ...form, featured: checked })} />
+                    <label htmlFor="service-featured" className="text-sm font-medium">Feature on home</label>
+                  </div>
+                  <label className="grid gap-1.5 text-sm font-medium">
+                    Homepage order
+                    <Input type="number" min={0} max={9999} className="w-32" value={form.featured_order} onChange={(event) => setForm({ ...form, featured_order: event.target.value })} />
+                  </label>
+                </div>
+              </fieldset>
+
               <div className="space-y-2">
-                <label className="text-sm font-medium">Service image</label>
+                <label htmlFor="service-image-url" className="text-sm font-medium">Service image URL or path</label>
+                <Input id="service-image-url" maxLength={500} placeholder="/images/roof-repair.webp" disabled={uploading}
+                  value={imageUrl ?? ""}
+                  onChange={(event) => {
+                    setImageUrl(event.target.value);
+                    setImagePreview(event.target.value);
+                    setFileName("");
+                    setUploadError(null);
+                  }}
+                />
                 <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={onFileChange} />
                 <div onDragOver={(event) => event.preventDefault()} onDrop={onFileDrop} onClick={() => { if (!uploading) fileInput.current?.click(); }} className={`group relative flex min-h-44 flex-col items-center justify-center overflow-hidden rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 py-5 text-center transition-colors hover:border-primary/50 hover:bg-muted ${uploading ? "cursor-wait opacity-70" : "cursor-pointer"}`}>
-                  {imagePreview ? <Image src={imagePreview} alt="Service preview" fill unoptimized sizes="560px" className="object-cover opacity-25" /> : null}
+                  {websiteImagePreview(imagePreview) && <Image src={websiteImagePreview(imagePreview)!} alt="Service preview" fill unoptimized sizes="560px" className="object-cover opacity-25" />}
                   <div className="relative z-10 flex flex-col items-center">
                     <span className="mb-2 flex size-11 items-center justify-center rounded-full bg-blue-100 text-primary"><ImagePlus className="size-5" /></span>
                     <span className="font-semibold">Drag an image here or browse</span>

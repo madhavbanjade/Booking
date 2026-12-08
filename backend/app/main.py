@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.config import settings
 from app.database import get_db
-from app.routers import appointments, auth, services, uploads
+from app.routers import appointments, auth, services, uploads, website
 
 app = FastAPI(title="Booking API")
 
@@ -21,6 +21,7 @@ app.include_router(auth.router)
 app.include_router(services.router)
 app.include_router(appointments.router)
 app.include_router(uploads.router)
+app.include_router(website.router)
 
 
 @app.get("/", tags=["Health"])

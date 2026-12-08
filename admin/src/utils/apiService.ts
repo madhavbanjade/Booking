@@ -1,12 +1,15 @@
 import { APIResponse } from "./types";
 
-const API_BASE =
- "http://localhost:8000";
+const API_BASE = (
+  (typeof window === "undefined" ? process.env.API_URL : undefined)
+  ?? process.env.NEXT_PUBLIC_API_URL
+  ?? "http://localhost:8000"
+).replace(/\/+$/, "");
 
 //Defines the options you can pass to the fetchAPI.
 interface FetchAPIOptions<T = unknown> {
   endPoint: string;
-  method?: "GET" | "POST" | "PATCH" | "DELETE";
+  method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   data?: T | FormData;
   id?: string | number;
   slug?: string;

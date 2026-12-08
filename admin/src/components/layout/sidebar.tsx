@@ -105,10 +105,8 @@ export function MobileSidebar() {
 
     return (
         <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger >
-                <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open navigation">
-                    <Menu className="size-5" />
-                </Button>
+            <SheetTrigger render={<Button variant="ghost" size="icon" className="md:hidden" aria-label="Open navigation" />}>
+                <Menu className="size-5" />
             </SheetTrigger>
 
             <SheetContent side="left" className="w-72 p-0">

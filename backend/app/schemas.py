@@ -55,11 +55,19 @@ class ServiceBase(BaseModel):
     image_url: str | None = Field(default=None, max_length=500)
 
 
-class ServiceCreate(ServiceBase):
+class ServiceWebsiteFields(BaseModel):
+    slug: str | None = Field(default=None, max_length=150, pattern=r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$")
+    category: str | None = Field(default=None, min_length=1, max_length=80)
+    detail: str | None = Field(default=None, min_length=1, max_length=4000)
+    featured: bool = False
+    featured_order: int | None = Field(default=None, ge=0, le=9999)
+
+
+class ServiceCreate(ServiceBase, ServiceWebsiteFields):
     is_active: bool = True
 
 
-class ServiceUpdate(BaseModel):
+class ServiceUpdate(ServiceWebsiteFields):
     title: str | None = Field(default=None, min_length=2, max_length=150)
     description: str | None = Field(default=None, min_length=10)
     image_url: str | None = Field(default=None, max_length=500)
@@ -71,6 +79,10 @@ class ServiceOut(ServiceBase):
 
     id: int
     is_active: bool
+
+
+class WebsiteServiceOut(ServiceOut, ServiceWebsiteFields):
+    pass
 
 
 class UploadOut(BaseModel):

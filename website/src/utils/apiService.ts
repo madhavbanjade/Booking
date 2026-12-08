@@ -1,9 +1,9 @@
 // Small client for the FastAPI backend. Set NEXT_PUBLIC_API_URL in .env.local for production.
-export const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+export const API_BASE = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/+$/, "");
 
 export type APIResponse<T> =
   | { success: true; data: T; error: null }
-  | { success: false; data: null; error: string };
+  | { success: false; data: null; error: string; status?: number };
 
 type Method = "GET" | "POST" | "PATCH" | "DELETE";
 
@@ -34,7 +34,7 @@ export async function fetchAPI<T = unknown>(
     });
     const body = await res.json().catch(() => null);
     if (!res.ok) {
-      return { success: false, data: null, error: readError(body, "Something went wrong.") };
+      return { success: false, data: null, error: readError(body, "Something went wrong."), status: res.status };
     }
     return { success: true, data: body as T, error: null };
   } catch {
