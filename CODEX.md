@@ -8,7 +8,7 @@
 - Build approved website features across all three apps. Reuse existing API and admin capabilities where they fit. For new editable content, add the data model and API, admin editing controls, and website rendering together. This includes the approved worker and work content.
 - Put configuration examples in [backend/.env.example](backend/.env.example), [admin/.env.example](admin/.env.example), and [website/.env.example](website/.env.example). Keep the owner's `.env` files outside the work.
 - Close each phase with a local review commit and an audit covering behavior, checks, and open decisions for all three apps. Give the owner the branch and commit and pause for review before starting the next phase.
-- Treat the owner's exact `/push` chat message as authorization to publish the reviewed phase commit to its phase branch on GitHub. Use the [project push skill](.agents/skills/push/SKILL.md) for that operation.
+- Treat the owner's exact `/push` chat message as authorization to publish the reviewed phase commit to its phase branch on GitHub. In Orca, send the command with backticks as `` `/push` `` so it reaches the chat. Use the [project push skill](.agents/skills/push/SKILL.md) for that operation.
 
 ## Phases
 

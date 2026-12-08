@@ -39,6 +39,6 @@ Sources include the [API routers](../../backend/app/routers), [models](../../bac
 | Admin preview | TypeScript passed. Sign-in and dashboard routes responded. The baseline preview redirected a signed-out browser from the dashboard to `/auth`. |
 | Website preview | TypeScript passed. Home, services, bookings, verification, and password-reset routes returned HTTP 200. |
 | Production builds | In the baseline, the website build passed. The admin build compiled and passed TypeScript before Next.js stopped the build at its security check for version `16.4.3`. |
-| Configuration and push | Each app has a tracked `.env.example`. The project push skill passed validation. A GitHub push requires the owner's separate `/push` chat message after review. |
+| Configuration and push | Each app has a tracked `.env.example`. The project push skill passed validation and the GitHub origin responded to a read check. After review, the owner approves a push in Orca by sending only `` `/push` ``, including the backticks. |
 
 The preview checks cover page loading and the API suite covers booking and admin behavior. Full browser verification of booking and content edits, SMTP delivery, and Cloudinary uploads belongs to the implementation phases.
