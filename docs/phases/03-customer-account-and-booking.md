@@ -12,7 +12,7 @@ The owner decides any change to duplicate handling, availability, location, or t
 
 ## Audit · checkpoint 2026-12-09 (Claude)
 
-Reviewed commit: the one that adds this section (redesign, admin settings and backend routes are in `6b2af21`).
+Review covers `1ce973d..` the branch head given to the owner at push time (main work in `6b2af21`).
 
 | App | Behaviour changed | Checks |
 | --- | --- | --- |
