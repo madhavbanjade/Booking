@@ -23,6 +23,11 @@ Keep it short and current. Replace old notes; Git history keeps the old ones.
     hidden from the public `/website/content`. 28 tests pass.
 - **Deploy prep (committed `57922f2`, reviewed):** new optional `COOKIE_DOMAIN` setting (`config.py`, `auth.py`, `.env.example`) so
   admin.<domain> sees the login cookie set by api.<domain>. Plan: Neon DB, Render (API), Vercel (website + admin), one custom domain.
+- **Deployed 2026-12-09 (branch `deploy/vercel-api-proxy`, not pushed):** API on Render `https://booking-sthp.onrender.com`;
+  website `https://buildco-website-two.vercel.app`, admin `https://buildco-admin.vercel.app` (Vercel projects
+  `buildco-website` / `buildco-admin`, root dirs `website` / `admin`, deployed with the CLI from the repo root, no Git link).
+  Each Next app rewrites `/api/*` to `API_URL`; browser uses `NEXT_PUBLIC_API_URL=/api` so the login cookie is first-party.
+  Render must have `COOKIE_DOMAIN` empty. Redeploy: `vercel deploy --prod` from the repo root with that project linked.
 - **Half-done:** Admin screens after login were not seen in a browser by Claude (no credentials); owner checks visually.
 - **Reviewed:** branch head = the commit that records this line (docs only on top of `57922f2`). Owner sends `/push`.
 - **Next step after push:** merge to `main`, then deploy (Neon → Render API → Vercel website + admin, custom domain,
