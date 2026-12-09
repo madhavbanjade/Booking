@@ -578,7 +578,12 @@
   .site-header-actions { margin-left: auto; gap: var(--space-2); }
   .site-header-actions [data-slot="button"] { height: 40px; padding-inline: var(--space-3); }
   .site-header-book { display: none; } /* phones use the fixed bottom "Book a service" bar */
-  .site-mobile-booking { position: fixed; z-index: var(--z-sticky); inset-inline: var(--space-4); bottom: max(var(--space-2), env(safe-area-inset-bottom)); display: block; }
+  .site-mobile-booking {
+    position: fixed; z-index: var(--z-sticky); inset-inline: var(--space-4); bottom: max(var(--space-2), env(safe-area-inset-bottom)); display: block;
+    visibility: hidden; opacity: 0; transform: translateY(calc(100% + var(--space-4)));
+    transition: transform var(--dur-long) var(--ease-out), opacity var(--dur-short), visibility 0s var(--dur-long);
+  }
+  .site-mobile-booking.is-visible { visibility: visible; opacity: 1; transform: none; transition: transform var(--dur-long) var(--ease-out), opacity var(--dur-short); }
   .buildco-site { padding-bottom: 64px; background: var(--color-band); }
   .buildco-site > main { background: var(--color-paper); }
   .site-section { padding-block: var(--space-16); }
@@ -646,7 +651,7 @@
 @keyframes site-nav-in { from { opacity: 0; transform: translateY(14px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-nav, .site-nav-track > a, .site-nav-extra, .site-burger > span, .site-menu-toggle { transition: none !important; animation: none !important; }
+  .site-nav, .site-nav-track > a, .site-nav-extra, .site-burger > span, .site-menu-toggle, .site-mobile-booking { transition: none !important; animation: none !important; }
   .site-header,.site-team-overlay, .site-work-caption, .site-nav-track > a::after, .site-questions summary svg { transition: none; }
   .site-skeleton span::after { animation: none; }
   .site-404-copy { animation: none; }
