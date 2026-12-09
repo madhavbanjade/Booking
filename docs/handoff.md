@@ -31,9 +31,9 @@ Keep it short and current. Replace old notes; Git history keeps the old ones.
 - **Half-done:** Admin screens after login were not seen in a browser by Claude (no credentials); owner checks visually.
 - **Phone layout (phase 04, `42398c8`):** full-screen menu, photo banners on every page, phone hero/header/filter/card fixes.
 - **Sticky booking bar (`2b6176e`):** phone bar shows only after scrolling; live on Vercel.
-- **Emails redesigned (not reviewed yet):** brand header with logo, orange button, no raw link/token printed in the HTML;
+- **Emails redesigned (`8db1ee7`, reviewed):** brand header with logo, orange button, no raw link/token printed in the HTML;
   plain-text part still carries the link; completed bookings shown green. Goes live when Render redeploys `main`.
-- **Reviewed:** branch head = the commit that records this line (docs only on top of `2b6176e`); audit in the phase 04 doc. Owner sends `/push`.
+- **Reviewed:** branch head = the commit that records this line (docs only on top of `8db1ee7`); audit in the phase 04 doc. Owner sends `/push`.
 - **Next step:** owner tests login, booking and admin approval on the live site; then the rest of the phase 04 review.
 - **Open questions:** Admin settings live inside the website content JSON (no migration); a small settings table would
   avoid edit conflicts with the Website editor. Sidebar collapse state is not remembered across reloads.
