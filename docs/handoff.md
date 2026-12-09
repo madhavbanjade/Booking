@@ -21,8 +21,12 @@ Keep it short and current. Replace old notes; Git history keeps the old ones.
   - Backend: `PATCH /auth/me` (name, email; email change needs current password and re-verification),
     `POST /auth/change-password`, `?resolved=` filter on admin inquiries, `content.admin` (admin logo, time zone),
     hidden from the public `/website/content`. 28 tests pass.
+- **Deploy prep (committed `57922f2`, reviewed):** new optional `COOKIE_DOMAIN` setting (`config.py`, `auth.py`, `.env.example`) so
+  admin.<domain> sees the login cookie set by api.<domain>. Plan: Neon DB, Render (API), Vercel (website + admin), one custom domain.
 - **Half-done:** Admin screens after login were not seen in a browser by Claude (no credentials); owner checks visually.
-- **Next step:** Review the branch, record the reviewed SHA, then owner sends `/push`.
+- **Reviewed:** branch head = the commit that records this line (docs only on top of `57922f2`). Owner sends `/push`.
+- **Next step after push:** merge to `main`, then deploy (Neon → Render API → Vercel website + admin, custom domain,
+  `COOKIE_DOMAIN=.<domain>`, `COOKIE_SECURE=true`).
 - **Open questions:** Admin settings live inside the website content JSON (no migration); a small settings table would
   avoid edit conflicts with the Website editor. Sidebar collapse state is not remembered across reloads.
   Next.js security notice: owner decides on upgrade. `.hallmark/` (design-tool notes) is intentionally untracked.

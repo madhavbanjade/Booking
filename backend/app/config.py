@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int = 60 * 24 * 7  # 7 days
     cookie_secure: bool = False  # set to true in production (HTTPS only)
     cookie_samesite: Literal["lax", "strict", "none"] = "lax"
+    cookie_domain: str | None = None  # e.g. ".example.com" so admin.example.com sees the login cookie set by api.example.com
 
     # Gmail SMTP (leave credentials empty in development to print messages locally).
     smtp_host: str = "smtp.gmail.com"

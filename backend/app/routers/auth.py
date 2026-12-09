@@ -40,6 +40,7 @@ def _cookie_options() -> dict:
         "httponly": True,
         "secure": settings.cookie_secure,
         "samesite": settings.cookie_samesite,
+        "domain": settings.cookie_domain or None,  # empty .env value = host-only cookie
         "path": "/",
     }
 
