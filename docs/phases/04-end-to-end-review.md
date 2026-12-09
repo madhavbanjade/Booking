@@ -35,3 +35,14 @@ Checks: 28 pytest tests pass, incl. a new assertion that the verification token 
 HTML-escaped (`<b>` and `&` in a name, `&` in a token); the reset token is also absent from visible text; the logo URL
 `/brand/logo-mark.png` returns 200 on the live website; rendered at 700px and 375px. Live after Render redeploys `main`;
 links and logo need `FRONTEND_URL` set on Render (otherwise links point to localhost and an orange "B" replaces the logo).
+
+Follow-ups `b3dfc18` and `1412e46` (reviewed):
+- Verify pop-up: icon, centred text, email on its own line, two equal buttons (stacked under 480px), scrolls inside on
+  very short screens. Styles are scoped to `.verify-dialog`; the booking page's verify card is unchanged. Checked with a
+  faked unverified `/auth/me` at 360, 390, 768 and 1280px: centred vertically at each; live after deploy. ESLint clean.
+- Email over Brevo: `BREVO_API_KEY` sends through `https://api.brevo.com/v3/smtp/email` (stdlib `urllib`, TLS verified by
+  default), because Render's free plan blocks SMTP ports 25/465/587 (render.com/docs/free). SMTP stays the fallback.
+  Errors are logged with Brevo's reason and without the key, never raised in the background task. Checks: 30 pytest tests
+  pass (2 new: request shape incl. text part with the link; failure logged without the key). A real call with a fake key
+  returned `401 Key not found`, confirming the endpoint and `api-key` header. Sender is `SMTP_FROM_EMAIL` (falls back to
+  `SMTP_USERNAME`); it must be a verified Brevo sender, otherwise Brevo rejects the email and the reason is logged.

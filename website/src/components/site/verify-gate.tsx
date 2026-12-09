@@ -1,5 +1,6 @@
 "use client";
 
+import { MailCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AUTH_EVENT } from "@/src/components/site/auth-modal";
 import { Button } from "@/src/components/ui/button";
@@ -64,9 +65,10 @@ export function VerifyGate() {
   return (
     <div className="auth-overlay">
       <div className="site-card site-verify-card verify-dialog" role="alertdialog" aria-modal="true" aria-labelledby="verify-title" aria-describedby="verify-text">
+        <span className="verify-icon" aria-hidden><MailCheck size={28} /></span>
         <h2 id="verify-title">Verify your email to book</h2>
         <p id="verify-text" className="site-description">
-          We sent a verification link to <strong>{email}</strong>. Open it, then come back here.
+          We sent a verification link to <strong className="verify-email">{email}</strong> Open it, then come back here.
         </p>
         <div className="site-account-actions">
           <Button type="button" size="lg" onClick={checkVerified} disabled={busy !== null} autoFocus>

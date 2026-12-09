@@ -39,12 +39,13 @@ Three apps in one repo:
 
 - Entry: `app/main.py` — CORS allows `settings.frontend_url` (website, :3000) and `settings.admin_url` (admin, :3001), credentials on. Health: `/`, `/health`, `/health/db`.
 - Config: `app/config.py` (pydantic-settings, reads `backend/.env`; template in `.env.example`).
-  Required: `DATABASE_URL`, `SECRET_KEY`. Optional: SMTP (Gmail), `ADMIN_NOTIFY_EMAIL`,
+  Required: `DATABASE_URL`, `SECRET_KEY`. Optional: `BREVO_API_KEY` (email over HTTPS; used in production because
+  Render's free plan blocks SMTP ports), SMTP (Gmail, fallback when the key is empty), `ADMIN_NOTIFY_EMAIL`,
   `TURNSTILE_SECRET_KEY` (empty = captcha skipped), Cloudinary keys.
 - DB: `app/database.py` (`get_db` dependency), models in `app/models.py`, schemas in `app/schemas.py`.
 - Auth: JWT in an **httpOnly cookie** `access_token` (`app/security.py`, `app/deps.py`).
   Deps: `get_current_user`, `get_verified_user` (email must be verified), `require_admin`.
-- Emails: `app/emailer.py`, sent via FastAPI `BackgroundTasks` (copy values out of the ORM
+- Emails: `app/emailer.py`, sent via FastAPI `BackgroundTasks` (Brevo API if `BREVO_API_KEY` is set, else SMTP) (copy values out of the ORM
   objects before commit — background tasks must not touch the DB session). With no SMTP creds, emails print locally.
 - Other: `app/captcha.py` (Cloudflare Turnstile), `app/routers/uploads.py` (Cloudinary, `POST /admin/uploads`).
 - Admin user: `python -m scripts.create_admin`.
