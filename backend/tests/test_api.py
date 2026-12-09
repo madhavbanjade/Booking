@@ -339,3 +339,30 @@ def test_admin_filters_search_and_stats(client, db):
 
 def test_admin_get_single_appointment_and_404(admin_client):
     assert admin_client.get("/admin/appointments/999").status_code == 404
+
+
+def test_update_profile_and_change_password(client, db, sent_emails):
+    from tests.conftest import login, make_user
+
+    make_user(db, "owner@example.com", role="admin")
+    make_user(db, "taken@example.com")
+    login(client, "owner@example.com")
+
+    # Name alone needs no password.
+    renamed = client.patch("/auth/me", json={"name": "Madhav B", "email": "owner@example.com"})
+    assert renamed.status_code == 200 and renamed.json()["name"] == "Madhav B"
+
+    # Email change needs the right current password and a free address; then it must be verified again.
+    assert client.patch("/auth/me", json={"name": "Madhav B", "email": "new@example.com"}).status_code == 400
+    assert client.patch("/auth/me", json={"name": "Madhav B", "email": "new@example.com", "current_password": "wrong"}).status_code == 400
+    assert client.patch("/auth/me", json={"name": "Madhav B", "email": "taken@example.com", "current_password": "password123"}).status_code == 409
+    moved = client.patch("/auth/me", json={"name": "Madhav B", "email": "New@Example.com", "current_password": "password123"})
+    assert moved.status_code == 200
+    assert moved.json()["email"] == "new@example.com" and moved.json()["is_email_verified"] is False
+
+    # Password change checks the old one; afterwards only the new one logs in.
+    assert client.post("/auth/change-password", json={"current_password": "wrong", "new_password": "brandnew123"}).status_code == 400
+    assert client.post("/auth/change-password", json={"current_password": "password123", "new_password": "short"}).status_code == 422
+    assert client.post("/auth/change-password", json={"current_password": "password123", "new_password": "brandnew123"}).status_code == 200
+    assert client.post("/auth/login", json={"email": "new@example.com", "password": "password123"}).status_code == 401
+    login(client, "new@example.com", "brandnew123")

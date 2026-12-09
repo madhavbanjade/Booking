@@ -17,7 +17,7 @@ function BookingViewLink({ id }: { id: number }) {
   return (
     <Link
       href={`${pathname}?${params.toString()}`}
-      className="inline-flex h-9 items-center justify-center rounded-xl border border-slate-300 bg-slate-50 px-4 font-heading text-sm font-semibold text-foreground transition-all hover:border-slate-400 hover:bg-slate-100 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+      className="inline-flex h-9 items-center justify-center rounded-xl border border-input bg-muted px-4 font-heading text-sm font-semibold text-foreground transition-colors hover:border-slate-400 hover:bg-muted hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
     >
       View
     </Link>

@@ -13,14 +13,14 @@ import type { AppointmentStats } from "@/src/utils/types";
 export const instant = false;
 
 const STATUS_COLORS = {
-  pending: "#b54708",
-  approved: "#027a48",
-  rejected: "#b42318",
-  completed: "#175cd3",
+  pending: "var(--color-warning)",
+  approved: "var(--color-success)",
+  rejected: "var(--color-error)",
+  completed: "var(--color-info)",
 };
 
 function statusDonut(stats: AppointmentStats) {
-  if (!stats.total) return "conic-gradient(#e5eaf1 0% 100%)";
+  if (!stats.total) return "conic-gradient(var(--color-paper-3) 0% 100%)";
   let position = 0;
   const stops = (["pending", "approved", "rejected", "completed"] as const).map((status) => {
     const end = position + (stats[status] / stats.total) * 100;
@@ -78,11 +78,11 @@ export default async function DashboardPage() {
   const firstName = user?.name?.trim().split(/\s+/)[0] || "there";
 
   const metrics = [
-    { label: "Total bookings", value: stats.total, caption: "All time", icon: CalendarCheck, iconStyle: "bg-blue-50 text-primary", accent: "" },
-    { label: "Pending", value: stats.pending, caption: "Needs review", icon: Clock3, iconStyle: "bg-orange-50 text-orange-700", accent: "border-t-2 border-t-orange-500" },
-    { label: "Approved", value: stats.approved, caption: "Ready to schedule", icon: Check, iconStyle: "bg-emerald-100 text-emerald-700", accent: "" },
-    { label: "Rejected", value: stats.rejected, caption: "Not proceeding", icon: X, iconStyle: "bg-red-100 text-red-700", accent: "" },
-    { label: "Completed", value: stats.completed, caption: "Jobs finished", icon: CheckCheck, iconStyle: "bg-blue-100 text-blue-700", accent: "" },
+    { label: "Total bookings", value: stats.total, caption: "All time", icon: CalendarCheck, iconStyle: "bg-primary-soft text-primary", accent: "" },
+    { label: "Pending", value: stats.pending, caption: "Needs review", icon: Clock3, iconStyle: "bg-status-pending-background text-status-pending", accent: "before:absolute before:inset-x-0 before:top-0 before:h-1 before:bg-secondary" },
+    { label: "Approved", value: stats.approved, caption: "Ready to schedule", icon: Check, iconStyle: "bg-status-approved-background text-status-approved", accent: "" },
+    { label: "Rejected", value: stats.rejected, caption: "Not proceeding", icon: X, iconStyle: "bg-destructive-soft text-destructive", accent: "" },
+    { label: "Completed", value: stats.completed, caption: "Jobs finished", icon: CheckCheck, iconStyle: "bg-primary-soft text-status-completed", accent: "" },
   ];
 
   return (
@@ -99,13 +99,13 @@ export default async function DashboardPage() {
 
       <section aria-label="Booking totals" className="grid grid-cols-2 gap-3 md:grid-cols-5">
         {metrics.map(({ label, value, caption, icon: Icon, iconStyle, accent }) => (
-          <article key={label} className={`min-h-[132px] rounded-xl border bg-card p-4 shadow-sm ${accent}`}>
+          <article key={label} className={`relative min-h-[132px] overflow-hidden rounded-xl border bg-card p-4 shadow-sm ${accent}`}>
             <div className="flex items-center gap-3">
               <span className={`flex size-10 shrink-0 items-center justify-center rounded-full ${iconStyle}`}><Icon className="size-4" /></span>
               <span className="truncate text-sm text-muted-foreground">{label}</span>
             </div>
-            <p className="mt-2 pl-[52px] text-3xl font-bold leading-none">{value}</p>
-            <p className="mt-1 pl-[52px] text-xs text-muted-foreground">{caption}</p>
+            <p className="num mt-4 text-3xl font-semibold leading-none">{value}</p>
+            <p className="mt-1.5 text-xs text-muted-foreground">{caption}</p>
           </article>
         ))}
       </section>
@@ -119,7 +119,7 @@ export default async function DashboardPage() {
           <div className="px-5">
             {pending.length ? pending.map((booking) => (
               <div key={booking.id} className="flex min-h-[72px] flex-wrap items-center gap-x-4 gap-y-2 border-b py-3 last:border-b-0 xl:flex-nowrap">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-semibold text-primary">{initials(booking.user.name)}</span>
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary-soft text-xs font-semibold text-primary">{initials(booking.user.name)}</span>
                 <div className="min-w-[130px] flex-1">
                   <p className="truncate text-sm font-semibold">{booking.user.name}</p>
                   <p className="truncate text-xs text-muted-foreground">{booking.service.title}</p>
@@ -132,7 +132,7 @@ export default async function DashboardPage() {
               </div>
             )) : (
               <div className="flex min-h-[210px] flex-col items-center justify-center text-center">
-                <span className="mb-3 flex size-11 items-center justify-center rounded-full bg-emerald-50 text-emerald-700"><Check className="size-5" /></span>
+                <span className="mb-3 flex size-11 items-center justify-center rounded-full bg-status-approved-background text-status-approved"><Check className="size-5" /></span>
                 <p className="font-medium">You’re all caught up</p>
                 <p className="mt-1 text-sm text-muted-foreground">There are no pending requests to review.</p>
               </div>
@@ -146,7 +146,7 @@ export default async function DashboardPage() {
             <div className="flex flex-wrap items-center justify-center gap-5 p-5 sm:justify-between">
               <div className="relative size-[132px] shrink-0 rounded-full" style={{ background: statusDonut(stats) }} aria-label="Booking status breakdown chart">
                 <div className="absolute inset-[15px] flex flex-col items-center justify-center rounded-full bg-card">
-                  <span className="text-2xl font-bold">{stats.total}</span><span className="text-[11px] text-muted-foreground">Total</span>
+                  <span className="text-2xl font-bold">{stats.total}</span><span className="text-xs text-muted-foreground">Total</span>
                 </div>
               </div>
               <ul className="min-w-[130px] flex-1 space-y-2.5">
@@ -161,7 +161,7 @@ export default async function DashboardPage() {
           </article>
 
           <Link href="/services" className="flex min-h-[92px] items-center gap-3 rounded-xl border bg-card px-4 py-4 shadow-sm transition-colors hover:bg-muted/40">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-orange-50 text-orange-700"><BadgeCheck className="size-5" /></span>
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-status-pending-background text-status-pending"><BadgeCheck className="size-5" /></span>
             <span className="min-w-0 flex-1"><span className="block text-sm font-semibold">Services</span><span className="mt-0.5 block text-xs text-muted-foreground"><strong className="text-foreground">{activeServices} active</strong>, {hiddenServices} hidden</span></span>
             <span className="flex shrink-0 items-center gap-1 text-sm font-medium">Manage<ChevronRight className="size-4" /></span>
           </Link>
@@ -176,13 +176,13 @@ export default async function DashboardPage() {
         <Table>
           <TableHeader className="bg-muted/30">
             <TableRow className="hover:bg-transparent">
-              {["Customer", "Service", "Preferred date", "Status", "Payment"].map((heading) => <TableHead key={heading} className="h-10 px-4 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{heading}</TableHead>)}
+              {["Customer", "Service", "Preferred date", "Status", "Payment"].map((heading) => <TableHead key={heading} className="h-10 px-4 text-xs font-semibold text-muted-foreground">{heading}</TableHead>)}
             </TableRow>
           </TableHeader>
           <TableBody>
             {recent.length ? recent.map((booking) => (
               <TableRow key={booking.id} className="h-[62px]">
-                <TableCell className="px-4 py-2"><Link href={`/bookings?detail=${booking.id}`} className="flex items-center gap-2.5 hover:text-primary"><span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[10px] font-semibold text-primary">{initials(booking.user.name)}</span><span className="max-w-36 truncate font-medium">{booking.user.name}</span></Link></TableCell>
+                <TableCell className="px-4 py-2"><Link href={`/bookings?detail=${booking.id}`} className="flex items-center gap-2.5 hover:text-primary"><span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-soft text-xs font-semibold text-primary">{initials(booking.user.name)}</span><span className="max-w-36 truncate font-medium">{booking.user.name}</span></Link></TableCell>
                 <TableCell className="max-w-40 truncate px-4 py-2">{booking.service.title}</TableCell>
                 <TableCell className="whitespace-nowrap px-4 py-2"><span className="font-medium">{formatDate(booking.preferred_date)}</span><span className="ml-2 text-xs text-muted-foreground">{formatTime(booking.preferred_time)}</span></TableCell>
                 <TableCell className="px-4 py-2"><StatusBadge status={booking.status} /></TableCell>

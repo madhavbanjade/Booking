@@ -28,7 +28,7 @@ async function BookingsContent({ searchParams }: { searchParams: SearchParams })
     return (
       <Card className="border-0 shadow-none">
         <CardContent className="flex min-h-[420px] flex-col items-center justify-center px-6 text-center">
-          <span className="mb-4 flex size-16 items-center justify-center rounded-full bg-red-50 text-red-700 ring-8 ring-red-50/70"><AlertTriangle className="size-6" /></span>
+          <span className="mb-4 flex size-16 items-center justify-center rounded-full bg-destructive-soft text-destructive ring-8 ring-destructive-soft"><AlertTriangle className="size-6" /></span>
           <h2 className="text-xl font-semibold">Something went wrong</h2>
           <p className="mt-2 max-w-md text-sm leading-6 text-muted-foreground">We couldn’t load your bookings right now. Please try again in a moment.</p>
           <a href={`/bookings${buildQuery(filters)}`} className="mt-5 inline-flex h-10 items-center gap-2 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90">

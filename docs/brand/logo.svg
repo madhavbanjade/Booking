@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="120 140 386 345" role="img" aria-label="Construction - Build &amp; Renovation">
+  <path fill="#00345e" d="M248 185h32v28L320 156 453 335H414V316L320 189 262 271H248Z"/>
+  <g fill="#fe7100"><rect x="295" y="255" width="24" height="26"/><rect x="323" y="255" width="24" height="26"/><rect x="295" y="289" width="24" height="26"/><rect x="323" y="289" width="24" height="26"/></g>
+  <path fill="#00345e" stroke="#00345e" stroke-width="22" stroke-linejoin="round" d="M213 247 L145 375 H284 Z"/>
+  <rect fill="#00345e" x="205" y="386" width="16" height="22"/>
+  <rect fill="#00345e" x="192" y="405" width="41" height="65" rx="5"/>
+  <text x="246" y="428" fill="#00345e" font-family="Poppins, Montserrat, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="800" textLength="245" lengthAdjust="spacingAndGlyphs">CONSTRUCTION</text>
+  <text x="246" y="458" fill="#fe7100" font-family="Poppins, Montserrat, 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="500" textLength="245" lengthAdjust="spacingAndGlyphs">BUILD &amp; RENOVATION</text>
+</svg>

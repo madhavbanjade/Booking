@@ -1,0 +1,88 @@
+/* BuildCo design tokens: the one source for colour, type, space, shape and motion in website/ and admin/.
+ * Direction A "Site signage": concrete surfaces, navy structure, safety orange only where you act.
+ * Every colour and font in either app goes through a token declared here. Light mode only. */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --color-paper: #f4f6f8;          /* page background: concrete */
+  --color-paper-2: #fbfcfd;        /* raised surface: cards, dialogs, solid header */
+  --color-paper-3: #e8edf2;        /* sunken surface: tiles, skeletons, quiet bands */
+  /* Text */
+  --color-ink: #0e2236;            /* body and headings, 14.9:1 on paper */
+  --color-ink-2: #23384f;          /* strong secondary text */
+  --color-muted: #4a5d72;          /* supporting text, 6.3:1 on paper */
+  --color-rule: #d6dee6;           /* dividers and card borders */
+  --color-field: #788aa0;          /* form field borders, 3.4:1 (non-text contrast) */
+  /* Brand */
+  --color-primary: #00345e;        /* navy: structure, secondary buttons */
+  --color-primary-hover: #0b2a4a;
+  --color-on-primary: #f2f6fa;
+  --color-primary-soft: #e3ecf5;
+  --color-accent: #fe7100;         /* safety orange: fills only (primary action) */
+  --color-accent-hover: #ff8a33;
+  --color-accent-ink: #0e2236;     /* text on orange, 5.8:1 */
+  --color-accent-text: #a84400;    /* orange as text on light surfaces, 6.0:1 */
+  --color-accent-soft: #fff0e3;
+  --color-focus: #00345e;          /* focus ring on light surfaces */
+  /* Navy bands (hero, banners, footer): navy in both modes */
+  --color-band: #0b2238;
+  --color-band-2: #00345e;
+  --color-on-band: #f2f6fa;
+  --color-on-band-muted: #bccada;  /* 9.6:1 on band */
+  --color-band-rule: rgb(242 246 250 / 16%);
+  --color-band-raised: rgb(242 246 250 / 7%);
+  --color-focus-on-band: #ff8a33;
+  --color-scrim: rgb(7 18 30 / 64%);
+  --color-photo-fade: rgb(11 34 56 / 90%);
+  /* Status */
+  --color-success: #1f7a4d;  --color-success-soft: #e3f3ea;
+  --color-warning: #8a5a00;  --color-warning-soft: #fdf1dc;
+  --color-error: #b42318;    --color-error-soft: #fbe9e7;
+  --color-info: #00345e;     --color-info-soft: #e3ecf5;
+
+  /* Type: Archivo (display), Public Sans (body), JetBrains Mono (numbers, references) */
+  --font-display: var(--font-archivo), "Arial Narrow", Arial, sans-serif;
+  --font-body: var(--font-public-sans), "Segoe UI", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, Consolas, monospace;
+  --display-stretch: 112%;
+  --tracking-display: -0.02em;
+  --text-xs: 0.8125rem;    /* 13px: captions, meta */
+  --text-sm: 0.875rem;     /* 14px: small, labels, buttons */
+  --text-md: 1rem;         /* 16px: body */
+  --text-lg: 1.25rem;      /* 20px: h5, card titles */
+  --text-xl: 1.5625rem;    /* 25px: h4 */
+  --text-2xl: 1.953rem;    /* 31px */
+  --text-3xl: 2.441rem;    /* 39px */
+  --text-lead: clamp(1.0625rem, 0.35vw + 1rem, 1.25rem);
+  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);    /* h3 */
+  --text-section: clamp(1.875rem, 2.5vw + 1rem, 3.25rem);       /* h2 */
+  --text-display: clamp(2.5rem, 4.5vw + 1rem, 4.5rem);          /* h1 */
+  --text-numeral: clamp(5.5rem, 12vw, 9.5rem);                  /* the 404 sign */
+  --weight-regular: 400; --weight-medium: 500; --weight-semibold: 600; --weight-bold: 700;
+  --leading-tight: 1.08; --leading-snug: 1.25; --leading-body: 1.6;
+
+  /* Space: 4px base */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px;
+  --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px; --space-20: 80px; --space-24: 96px; --space-32: 128px;
+  --container: 1200px;
+  --gutter: 24px;
+
+  /* Shape */
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px; --radius-xl: 24px; --radius-pill: 999px;
+  --radius-card: var(--radius-lg);
+  --shadow-sm: 0 1px 2px rgb(14 34 54 / 6%);
+  --shadow-md: 0 8px 24px rgb(14 34 54 / 8%);
+  --shadow-lg: 0 24px 60px rgb(14 34 54 / 18%);
+  --shadow-accent: 0 10px 24px rgb(254 113 0 / 22%);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+
+  /* Layers */
+  --z-raised: 10; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500;
+}
+
+@media (max-width: 480px) { :root { --gutter: 16px; } }

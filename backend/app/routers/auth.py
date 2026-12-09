@@ -12,6 +12,8 @@ from app.models import User
 from app.schemas import (
     ForgotPasswordIn,
     MessageOut,
+    PasswordChange,
+    ProfileUpdate,
     ResetPasswordIn,
     TokenIn,
     UserCreate,
@@ -99,6 +101,42 @@ def logout(response: Response):
 @router.get("/me", response_model=UserOut)
 def me(user: User = Depends(get_current_user)):
     return user
+
+
+@router.patch("/me", response_model=UserOut)
+def update_me(
+    data: ProfileUpdate,
+    background_tasks: BackgroundTasks,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    user.name = data.name.strip()
+    email = data.email.lower()
+    if email != user.email:
+        if not data.current_password or not verify_password(data.current_password, user.password_hash):
+            raise HTTPException(status_code=400, detail="Enter your current password to change your email")
+        if db.scalar(select(User).where(User.email == email, User.id != user.id)):
+            raise HTTPException(status_code=409, detail="This email is already registered")
+        user.email = email
+        user.is_email_verified = False
+        token = create_token(user.id, "verify_email", VERIFY_EMAIL_MINUTES)
+        background_tasks.add_task(send_verification_email, email, user.name, token)
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(status_code=409, detail="This email is already registered")
+    db.refresh(user)
+    return user
+
+
+@router.post("/change-password", response_model=MessageOut)
+def change_password(data: PasswordChange, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    if not verify_password(data.current_password, user.password_hash):
+        raise HTTPException(status_code=400, detail="Your current password is not correct")
+    user.password_hash = hash_password(data.new_password)
+    db.commit()
+    return {"message": "Password changed."}
 
 
 @router.post("/verify-email", response_model=MessageOut)

@@ -1,228 +1,195 @@
-@import "tailwindcss";
-
+/* Hallmark · shape: kept · genre: modern-minimal · theme: brand · redesign: restyle · scope: app · modes: light
+ * paper: #f4f6f8 · accent: #fe7100 · display: Archivo (wdth 112) · body: Public Sans · mono: JetBrains Mono (figures, dates, references) · hero: kept · nav: kept · footer: kept · signature: kept
+ * axes: light/grotesk-sans/warm · posture: kept · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: shadcn's own variable names now point at the shared BuildCo tokens, so every component restyles at once · weakest: dense tables, mono figures carry them */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "../../../shared/tokens.css";
 
-@custom-variant dark (&:is(.dark *));
+/* Light mode only: shadcn's built-in dark: classes can never match, whatever the OS or an old page state says. */
+@custom-variant dark (&:where(:not(*)));
 
+/* shadcn/ui variables, pointed at the shared tokens. Light and dark both come from shared/tokens.css. */
 :root {
-  /* Surfaces */
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+  --card: var(--color-paper-2);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-paper-2);
+  --popover-foreground: var(--color-ink);
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --primary: var(--color-primary);
+  --primary-foreground: var(--color-on-primary);
+  --primary-hover: var(--color-primary-hover);
+  --primary-soft: var(--color-primary-soft);
 
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
+  /* "secondary" in this app is the orange action colour */
+  --secondary: var(--color-accent);
+  --secondary-foreground: var(--color-accent-ink);
+  --secondary-hover: var(--color-accent-hover);
+  --secondary-soft: var(--color-accent-soft);
 
-  /* Brand */
-  --primary: #16304f;
-  --primary-foreground: oklch(0.985 0 0);
-  --primary-hover:  oklch(0.205 0 0);
-  --primary-soft: #e8eef6;
+  --muted: var(--color-paper-3);
+  --muted-foreground: var(--color-muted);
+  --accent: var(--color-paper-3);
+  --accent-foreground: var(--color-ink);
 
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --secondary-hover: #d97a1c;
-  --secondary-soft: #fdf1e3;
+  --border: var(--color-rule);
+  --input: var(--color-field);
+  --ring: var(--color-focus);
 
-  /* Neutral */
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
+  --destructive: var(--color-error);
+  --destructive-foreground: var(--color-paper-2);
+  --destructive-soft: var(--color-error-soft);
 
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --status-pending: var(--color-warning);
+  --status-pending-background: var(--color-warning-soft);
+  --status-approved: var(--color-success);
+  --status-approved-background: var(--color-success-soft);
+  --status-rejected: var(--color-error);
+  --status-rejected-background: var(--color-error-soft);
+  --status-completed: var(--color-info);
+  --status-completed-background: var(--color-info-soft);
+  --status-unpaid: var(--color-muted);
+  --status-unpaid-background: var(--color-paper-3);
 
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --radius: var(--radius-md);
 
-  /* Destructive */
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: #ffffff;
-  --destructive-soft: #fee4e2;
+  --sidebar: var(--color-paper-2);
+  --sidebar-foreground: var(--color-ink);
+  --sidebar-primary: var(--color-primary);
+  --sidebar-primary-foreground: var(--color-on-primary);
+  --sidebar-accent: var(--color-paper-3);
+  --sidebar-accent-foreground: var(--color-ink);
+  --sidebar-border: var(--color-rule);
+  --sidebar-ring: var(--color-focus);
 
-  /* Booking statuses */
-  --status-pending: #b54708;
-  --status-pending-background: #fef0c7;
-
-  --status-approved: #067647;
-  --status-approved-background: #d1fadf;
-
-  --status-rejected: #b42318;
-  --status-rejected-background: #fee4e2;
-
-  --status-completed: #175cd3;
-  --status-completed-background: #d1e9ff;
-
-  --status-unpaid: #475467;
-  --status-unpaid-background: #f2f4f7;
-
-  /* Shape */
-  --radius: 0.625rem;
-
-  /* Sidebar */
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-
-  /* Charts */
-  --chart-pending: #b54708;
-  --chart-approved: #067647;
-  --chart-rejected: #b42318;
-  --chart-completed: #175cd3;
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
+  --chart-pending: var(--color-warning);
+  --chart-approved: var(--color-success);
+  --chart-rejected: var(--color-error);
+  --chart-completed: var(--color-info);
+  --chart-1: var(--color-primary);
+  --chart-2: var(--color-accent);
+  --chart-3: var(--color-success);
+  --chart-4: var(--color-warning);
+  --chart-5: var(--color-muted);
 }
 
 @theme inline {
-  --font-sans: var(--font-geist);
-  --font-heading: var(--font-plus-jakarta);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
+  --font-mono: var(--font-mono);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
-
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
-
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-hover: var(--primary-hover);
   --color-primary-soft: var(--primary-soft);
-
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary-hover: var(--secondary-hover);
   --color-secondary-soft: var(--secondary-soft);
-
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-destructive-soft: var(--destructive-soft);
-
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-
   --color-status-pending: var(--status-pending);
-  --color-status-pending-background:
-    var(--status-pending-background);
-
+  --color-status-pending-background: var(--status-pending-background);
   --color-status-approved: var(--status-approved);
-  --color-status-approved-background:
-    var(--status-approved-background);
-
+  --color-status-approved-background: var(--status-approved-background);
   --color-status-rejected: var(--status-rejected);
-  --color-status-rejected-background:
-    var(--status-rejected-background);
-
+  --color-status-rejected-background: var(--status-rejected-background);
   --color-status-completed: var(--status-completed);
-  --color-status-completed-background:
-    var(--status-completed-background);
-
+  --color-status-completed-background: var(--status-completed-background);
   --color-status-unpaid: var(--status-unpaid);
-  --color-status-unpaid-background:
-    var(--status-unpaid-background);
-
+  --color-status-unpaid-background: var(--status-unpaid-background);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground:
-    var(--sidebar-primary-foreground);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
   --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground:
-    var(--sidebar-accent-foreground);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-
-  --radius-sm: calc(var(--radius) - 0.125rem);
-  --radius-md: var(--radius);
-  --radius-lg: calc(var(--radius) + 0.125rem);
-  --radius-xl: calc(var(--radius) + 0.25rem);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
+  --color-chart-pending: var(--chart-pending);
+  --color-chart-approved: var(--chart-approved);
+  --color-chart-rejected: var(--chart-rejected);
+  --color-chart-completed: var(--chart-completed);
   --color-chart-1: var(--chart-1);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  /* Brand surfaces used directly in the app shell */
+  --color-band: var(--color-band);
+  --color-band-2: var(--color-band-2);
+  --color-on-band: var(--color-on-band);
+  --color-on-band-muted: var(--color-on-band-muted);
+  --color-accent-text: var(--color-accent-text);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-lg);
+  --radius-2xl: var(--radius-xl);
+  --radius-3xl: var(--radius-xl);
+  --radius-4xl: var(--radius-xl);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
   }
-
+  html, body { overflow-x: clip; }
+  html { scrollbar-color: var(--color-muted) var(--color-paper); }
   body {
-    @apply font-sans antialiased bg-background text-foreground;
+    @apply bg-background font-sans text-foreground antialiased;
+    line-height: var(--leading-body);
   }
-
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
+  ::selection { background: color-mix(in oklab, var(--color-accent) 24%, transparent); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  h1, h2, h3, h4, h5, h6 {
     @apply font-heading;
+    font-stretch: var(--display-stretch);
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-snug);
+    text-wrap: balance;
   }
-
-  button {
-    @apply font-heading;
-  }
-  html {
-    @apply font-sans;
-  }
+  /* Figures, dates, ids: tabular mono so columns line up */
+  .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+/* Loading: skeleton sweep, progress bar, and the BuildCo mark building itself (see components/layout/page-loader.tsx). */
+@keyframes bc-shimmer { to { transform: translateX(100%); } }
+@keyframes bc-bar { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@keyframes bc-trowel { 0% { transform: translateY(40px); opacity: 0; } 20%, 85% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+@keyframes bc-roof { 0%, 15% { stroke-dashoffset: 1; opacity: 1; } 50%, 85% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes bc-window { 0%, 50% { transform: scale(0); } 60%, 85% { transform: scale(1); } 100% { transform: scale(0); } }
+.bc-bar { animation: bc-bar 1.2s var(--ease-out, ease-out) infinite; }
+.bc-mark-trowel { animation: bc-trowel 2.7s ease-out infinite; }
+.bc-mark-roof { stroke-dasharray: 1; animation: bc-roof 2.7s ease-out infinite; }
+.bc-mark-window { fill: var(--color-accent); transform-box: fill-box; transform-origin: center; animation: bc-window 2.7s ease-out infinite; }
+
+/* Every animation and transition has a reduced-motion fallback (dialogs, sheets, dropdowns included). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* The loader's last frame is "fade out", so show the finished mark and a still bar instead. */
+  .bc-mark-trowel, .bc-mark-roof, .bc-mark-window, .bc-bar { animation: none !important; }
 }

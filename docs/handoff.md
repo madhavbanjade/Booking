@@ -1,0 +1,28 @@
+# Handoff
+
+Shared notes so Claude and Codex can pick up each other's work. Whoever stops working updates this file.
+Keep it short and current. Replace old notes; Git history keeps the old ones.
+
+## Now
+
+- **Updated:** 2026-12-09 by Claude
+- **Branch / worktree:** `phase/03-customer-account-and-booking` in `C:\Users\Admin\booking_project` (only checkout).
+  Not pushed yet: the owner chose "commit, review, then `/push`".
+- **Done (phase 03, committed):**
+  - Customer auth dialog, booking flow, brand logo (`1ce973d`).
+  - Redesign "Site signage" on one token file, `shared/tokens.css`, imported by both apps (each `next.config.ts` sets
+    `turbopack.root` to the repo root for this). Fonts: Archivo / Public Sans / JetBrains Mono (`src/lib/fonts.ts`).
+    **Light mode only** (owner removed dark mode); admin `dark:` variant can never match.
+  - Website: shadcn-style `Button`/`Input`; home metrics ship empty (owner-entered only).
+  - Website content trimmed to what the site shows: milestones, credentials, reviews, ratings removed
+    (`backend/app/website.py` drops those keys from older saved content). New `identity.logo_url` (website logo).
+  - Admin: shadcn `Sidebar` (collapsible, Ctrl/Cmd+B), header clock / mailbox / bell, branded loader,
+    simpler Website editor (foldable sections, plain labels, sticky publish bar), new `/settings` page.
+  - Backend: `PATCH /auth/me` (name, email; email change needs current password and re-verification),
+    `POST /auth/change-password`, `?resolved=` filter on admin inquiries, `content.admin` (admin logo, time zone),
+    hidden from the public `/website/content`. 28 tests pass.
+- **Half-done:** Admin screens after login were not seen in a browser by Claude (no credentials); owner checks visually.
+- **Next step:** Review the branch, record the reviewed SHA, then owner sends `/push`.
+- **Open questions:** Admin settings live inside the website content JSON (no migration); a small settings table would
+  avoid edit conflicts with the Website editor. Sidebar collapse state is not remembered across reloads.
+  Next.js security notice: owner decides on upgrade. `.hallmark/` (design-tool notes) is intentionally untracked.

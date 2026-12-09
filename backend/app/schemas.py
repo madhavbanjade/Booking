@@ -37,6 +37,18 @@ class ResetPasswordIn(BaseModel):
     new_password: str = Field(min_length=8, max_length=128)
 
 
+class ProfileUpdate(BaseModel):
+    """Change your own name or email. Changing the email needs your current password."""
+    name: str = Field(min_length=2, max_length=100)
+    email: EmailStr
+    current_password: str | None = Field(default=None, max_length=128)
+
+
+class PasswordChange(BaseModel):
+    current_password: str = Field(max_length=128)
+    new_password: str = Field(min_length=8, max_length=128)
+
+
 class UserOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -55,11 +67,19 @@ class ServiceBase(BaseModel):
     image_url: str | None = Field(default=None, max_length=500)
 
 
-class ServiceCreate(ServiceBase):
+class ServiceWebsiteFields(BaseModel):
+    slug: str | None = Field(default=None, max_length=150, pattern=r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$")
+    category: str | None = Field(default=None, min_length=1, max_length=80)
+    detail: str | None = Field(default=None, min_length=1, max_length=4000)
+    featured: bool = False
+    featured_order: int | None = Field(default=None, ge=0, le=9999)
+
+
+class ServiceCreate(ServiceBase, ServiceWebsiteFields):
     is_active: bool = True
 
 
-class ServiceUpdate(BaseModel):
+class ServiceUpdate(ServiceWebsiteFields):
     title: str | None = Field(default=None, min_length=2, max_length=150)
     description: str | None = Field(default=None, min_length=10)
     image_url: str | None = Field(default=None, max_length=500)
@@ -71,6 +91,10 @@ class ServiceOut(ServiceBase):
 
     id: int
     is_active: bool
+
+
+class WebsiteServiceOut(ServiceOut, ServiceWebsiteFields):
+    pass
 
 
 class UploadOut(BaseModel):
