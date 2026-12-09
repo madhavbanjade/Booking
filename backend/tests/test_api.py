@@ -1,3 +1,4 @@
+import re
 from datetime import date, timedelta
 
 from app.models import Service, User
@@ -51,6 +52,9 @@ def test_register_sends_verification_email(client, sent_emails):
     assert len(sent_emails) == 1
     assert sent_emails[0]["to"] == "ram@example.com"
     assert "verify-email?token=" in sent_emails[0]["body"]
+    # The token lives only in the button's link, never as readable text in the email.
+    visible_text = re.sub(r"<[^>]+>", " ", sent_emails[0]["body"])
+    assert "token=" not in visible_text
 
 
 def test_register_duplicate_email(client):
