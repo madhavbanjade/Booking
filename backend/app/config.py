@@ -29,6 +29,8 @@ class Settings(BaseSettings):
     smtp_from_email: str | None = None
     smtp_from_name: str = "BuildCo"
     admin_notify_email: str | None = None
+    # Brevo HTTPS email API. When set it is used instead of SMTP (Render's free plan blocks SMTP ports).
+    brevo_api_key: str | None = None
 
     # Cloudflare Turnstile. If the key is empty, the captcha check is skipped.
     turnstile_secret_key: str | None = None

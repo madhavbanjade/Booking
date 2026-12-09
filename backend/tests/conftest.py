@@ -7,7 +7,7 @@ os.environ["TURNSTILE_SECRET_KEY"] = ""
 os.environ["ADMIN_NOTIFY_EMAIL"] = "owner@example.com"
 # Never use the real .env services in tests (env vars override the .env file).
 for _key in ("CLOUDINARY_CLOUD_NAME", "CLOUDINARY_API_KEY", "CLOUDINARY_API_SECRET",
-             "SMTP_USERNAME", "SMTP_PASSWORD"):
+             "SMTP_USERNAME", "SMTP_PASSWORD", "BREVO_API_KEY"):
     os.environ[_key] = ""
 
 import pytest

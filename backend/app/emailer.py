@@ -1,6 +1,9 @@
+import json
 import logging
 import smtplib
 import ssl
+import urllib.error
+import urllib.request
 from datetime import date, time
 from email.message import EmailMessage
 from email.utils import formataddr
@@ -48,12 +51,42 @@ def _plain_text(body_html: str) -> str:
     return "\n".join(line for line in (part.strip() for part in parser.parts) if line)
 
 
+BREVO_URL = "https://api.brevo.com/v3/smtp/email"
+
+
+def _send_brevo(to: str, subject: str, body_html: str) -> None:
+    payload = {
+        "sender": {"name": settings.smtp_from_name, "email": settings.smtp_from_email or settings.smtp_username},
+        "to": [{"email": to}],
+        "subject": subject,
+        "htmlContent": body_html,
+        "textContent": _plain_text(body_html),
+    }
+    request = urllib.request.Request(
+        BREVO_URL,
+        data=json.dumps(payload).encode(),
+        headers={"api-key": settings.brevo_api_key or "", "content-type": "application/json", "accept": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=15) as response:
+            response.read()
+    except urllib.error.HTTPError as exc:
+        # Brevo explains the problem in the body (e.g. unverified sender); never log the API key.
+        logger.error("Brevo email to %s failed: HTTP %s %s", to, exc.code, exc.read()[:300].decode(errors="replace"))
+    except OSError as exc:
+        logger.error("Brevo email to %s failed: %s", to, exc)
+
+
 def _send(to: str, subject: str, body_html: str) -> None:
+    if settings.brevo_api_key:
+        _send_brevo(to, subject, body_html)
+        return
     username = settings.smtp_username
     password = settings.smtp_password
     if not username or not password:
         # Keep local development usable without sending real mail.
-        print(f"\n--- EMAIL (not sent; configure SMTP_USERNAME and SMTP_PASSWORD) ---")
+        print(f"\n--- EMAIL (not sent; set BREVO_API_KEY, or SMTP_USERNAME and SMTP_PASSWORD) ---")
         print(f"To: {to}\nSubject: {subject}\n{body_html}\n--- END EMAIL ---\n")
         return
 
