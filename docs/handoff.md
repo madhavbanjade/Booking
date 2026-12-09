@@ -30,7 +30,8 @@ Keep it short and current. Replace old notes; Git history keeps the old ones.
   Render must have `COOKIE_DOMAIN` empty. Redeploy: `vercel deploy --prod` from the repo root with that project linked.
 - **Half-done:** Admin screens after login were not seen in a browser by Claude (no credentials); owner checks visually.
 - **Phone layout (phase 04, `42398c8`):** full-screen menu, photo banners on every page, phone hero/header/filter/card fixes.
-- **Reviewed:** branch head = the commit that records this line (docs only on top of `42398c8`); audit in the phase 04 doc. Owner sends `/push`.
+- **Sticky booking bar (`2b6176e`):** phone bar shows only after scrolling; live on Vercel.
+- **Reviewed:** branch head = the commit that records this line (docs only on top of `2b6176e`); audit in the phase 04 doc. Owner sends `/push`.
 - **Next step:** owner tests login, booking and admin approval on the live site; then the rest of the phase 04 review.
 - **Open questions:** Admin settings live inside the website content JSON (no migration); a small settings table would
   avoid edit conflicts with the Website editor. Sidebar collapse state is not remembered across reloads.
