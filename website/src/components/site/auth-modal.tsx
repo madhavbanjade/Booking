@@ -8,6 +8,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import type { SiteIdentity } from "@/src/lib/website";
+import { Button } from "@/src/components/ui/button";
 import { fetchAPI } from "@/src/utils/apiService";
 
 // Fired after login/logout so open pages (e.g. /bookings) reload the account.
@@ -38,7 +39,7 @@ const copy = {
 } as const;
 
 /** Log in / Create account dialog. Opens on any page with ?auth=login or ?auth=signup. */
-export function AuthModal({ identity }: { identity: Pick<SiteIdentity, "name" | "initials"> }) {
+export function AuthModal({ identity }: { identity: Pick<SiteIdentity, "name" | "initials" | "logo_url"> }) {
   const params = useSearchParams();
   const pathname = usePathname();
   const router = useRouter();
@@ -74,7 +75,7 @@ export function AuthModal({ identity }: { identity: Pick<SiteIdentity, "name" | 
       <div className="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title" tabIndex={-1} ref={dialogRef}>
         <div className="auth-head">
           <div className="auth-brand">
-            <Image src="/brand/favicon.svg" alt="" width={44} height={44} unoptimized />
+            <Image src={identity.logo_url || "/brand/favicon.svg"} alt="" width={44} height={44} unoptimized />
             <div><strong>{identity.name}</strong><small>Build with confidence.</small></div>
           </div>
           <button type="button" className="auth-close" aria-label="Close" onClick={() => go(null)}><X size={20} aria-hidden /></button>
@@ -193,7 +194,7 @@ function AuthForm({ mode, onSwitch, onDone }: { mode: Mode; onSwitch: () => void
       {mode === "signup" && <SecurityCheck />}
 
       {error && <p className="auth-error" role="alert">{error}</p>}
-      <button className="auth-submit" type="submit" disabled={busy}>{busy ? text.busy : text.submit}</button>
+      <Button className="auth-submit" type="submit" size="lg" disabled={busy}>{busy ? text.busy : text.submit}</Button>
       <p className="auth-switch">{text.switchText} <button type="button" onClick={onSwitch}>{text.switchLink}</button></p>
     </form>
   );

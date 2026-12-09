@@ -5,6 +5,8 @@ import { redirect } from "next/navigation";
 import { Providers } from "../provider";
 import { AppSidebar } from "@/src/components/layout/sidebar";
 import { AppHeader } from "@/src/components/layout/header";
+import { SidebarInset, SidebarProvider } from "@/src/components/ui/sidebar";
+import { PageLoader } from "@/src/components/layout/page-loader";
 import { getMe } from "@/src/lib/session";
 
 // Everything here needs a logged-in admin, so it can never be a static shell.
@@ -28,21 +30,21 @@ export default function DashboardLayout({
   children,
 }: Readonly<DashboardLayoutProps>) {
   return (
-    <div className="min-h-svh bg-background">
-      <Providers>
+    <Providers>
+      <SidebarProvider>
         <AppSidebar />
 
-        <div className="min-h-svh md:pl-20 xl:pl-65">
+        <SidebarInset className="min-w-0 bg-background">
           <AppHeader />
 
-          <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:py-8">
+          <main className="w-full px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
             {/* The shell above renders instantly; only the page content waits for the auth check. */}
-            <Suspense fallback={<div className="text-muted-foreground">Loading...</div>}>
+            <Suspense fallback={<PageLoader />}>
               <Guard>{children}</Guard>
             </Suspense>
           </main>
-        </div>
-      </Providers>
-    </div>
+        </SidebarInset>
+      </SidebarProvider>
+    </Providers>
   );
 }

@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { fetchAPI } from "@/src/utils/apiService";
+import { Button } from "@/src/components/ui/button";
+import { Input, Textarea } from "@/src/components/ui/input";
 
 export function ContactForm() {
   const inFlight = useRef(false);
@@ -39,14 +41,14 @@ export function ContactForm() {
   return (
     <form className="site-card site-contact-form" onSubmit={submit}>
       <div className="site-contact-name">
-        <label>Name<input name="name" autoComplete="name" placeholder="Your full name" maxLength={100} required /></label>
-        <label>Email<input name="email" autoComplete="email" type="email" placeholder="you@example.com" maxLength={255} required /></label>
+        <label>Name<Input name="name" autoComplete="name" placeholder="Your full name" maxLength={100} required /></label>
+        <label>Email<Input name="email" autoComplete="email" type="email" placeholder="you@example.com" maxLength={255} required /></label>
       </div>
-      <label>Phone<input name="phone" autoComplete="tel" type="tel" placeholder="+61 412 345 678" maxLength={30} /></label>
-      <label>How can we help?<textarea name="message" placeholder="Tell us a little about your project…" rows={5} maxLength={4000} required /></label>
-      <button className="site-button site-button-accent" type="submit" disabled={status?.type === "sending"}>
+      <label>Phone<Input name="phone" autoComplete="tel" type="tel" placeholder="+61 412 345 678" maxLength={30} /></label>
+      <label>How can we help?<Textarea name="message" placeholder="Tell us a little about your project…" rows={5} maxLength={4000} required /></label>
+      <Button type="submit" size="lg" disabled={status?.type === "sending"}>
         {status?.type === "sending" ? status.text : "Send message"}
-      </button>
+      </Button>
       {status?.type === "error" && <p className="site-form-error" role="alert">{status.text}</p>}
       {status?.type === "sent" && <p className="site-form-success" role="status">{status.text}</p>}
     </form>

@@ -1,12 +1,6 @@
 import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
+import { fontVariables } from "@/src/lib/fonts";
 import "./globals.css";
-
-// Archivo: sturdy industrial grotesque used for the whole website.
-const archivo = Archivo({
-  variable: "--font-archivo",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: { default: "BuildCo | Construction & Renovations", template: "%s | BuildCo" },
@@ -22,10 +16,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${archivo.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${fontVariables} h-full antialiased`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

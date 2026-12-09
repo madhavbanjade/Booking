@@ -1,13 +1,12 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- global 404 is outside the app router; <Link> cannot navigate from it */
 import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
 import Image from "next/image";
 import { NotFoundSign } from "@/src/components/site/not-found-sign";
+import { fontVariables } from "@/src/lib/fonts";
 import "./globals.css";
 import "./(public)/site.css";
 
-// Unmatched URLs skip the app's layouts, so this page brings its own font, styles and brand bar.
-const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"] });
+// Unmatched URLs skip the app's layouts, so this page brings its own fonts, styles and brand bar.
 
 export const metadata: Metadata = {
   title: "Page not found | BuildCo",
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <html lang="en" className={`${archivo.variable} h-full antialiased`}>
+    <html lang="en" className={`${fontVariables} h-full antialiased`}>
       <body className="min-h-full">
         <div className="buildco-site">
           <header className="site-header">

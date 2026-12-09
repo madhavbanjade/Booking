@@ -3,6 +3,7 @@ import {
   Handshake, House, ShieldCheck, Sparkles, Star, Timer,
 } from "lucide-react";
 import Link from "next/link";
+import { Button } from "@/src/components/ui/button";
 import { ServiceCards } from "@/src/components/site/cards";
 import { ProjectGallery } from "@/src/components/site/collections";
 import { SiteImage } from "@/src/components/site/media";
@@ -45,9 +46,10 @@ async function HomeContent() {
             <p>{copy.home_hero.description}</p>
             <div className="site-home-actions">
               <BookLink arrow>Book a service</BookLink>
-              <a className="site-button site-button-outline" href="#projects">View our work</a>
+              <Button asChild variant="outline" size="lg"><a href="#projects">View our work</a></Button>
             </div>
-            <dl className="site-home-metrics">
+            {/* Owner-entered figures only (admin: Website > Homepage figures); none ship by default. */}
+            {website.data.metrics.length > 0 && <dl className="site-home-metrics">
               {website.data.metrics.map(({ id, label, value }, index) => {
                 const Icon = metricIcons[index % metricIcons.length];
                 return (
@@ -57,7 +59,7 @@ async function HomeContent() {
                   </div>
                 );
               })}
-            </dl>
+            </dl>}
           </div>
           <div className="site-home-photos">
             <div className="site-home-photo site-home-photo-front">
@@ -79,7 +81,7 @@ async function HomeContent() {
             <p className="site-empty">The service list is temporarily unavailable.</p>
           )}
           <div className="site-section-action">
-            <Link href="/services" className="site-button site-button-dark">See all services <ArrowRight size={16} aria-hidden /></Link>
+            <Button asChild variant="primary"><Link href="/services">See all services <ArrowRight aria-hidden /></Link></Button>
           </div>
         </div>
       </section>
@@ -94,7 +96,7 @@ async function HomeContent() {
           <div>
             <SectionHeading copy={copy.home_about} />
             <CheckList items={website.data.home_checklist} />
-            <Link href="/about" className="site-button site-button-dark">Read our story <ArrowRight size={16} aria-hidden /></Link>
+            <Button asChild variant="primary"><Link href="/about">Read our story <ArrowRight aria-hidden /></Link></Button>
           </div>
         </div>
       </section>
@@ -159,7 +161,7 @@ async function HomeContent() {
           <SectionHeading copy={copy.home_cta} />
           <div className="site-home-actions">
             <BookLink arrow>Book a service</BookLink>
-            <a href={phoneHref(identity.phone)} className="site-button site-button-outline">Call {identity.phone}</a>
+            <Button asChild variant="outline" size="lg"><a href={phoneHref(identity.phone)}>Call {identity.phone}</a></Button>
           </div>
         </div>
       </section>

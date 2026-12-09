@@ -72,4 +72,5 @@ export type CurrentUser = {
   name?: string;
   full_name?: string;
   email: string;
+  is_email_verified?: boolean;
 };

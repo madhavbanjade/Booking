@@ -1,4 +1,4 @@
-import { CalendarCheck, Globe, HardHat, Inbox, LayoutDashboard, LucideIcon } from "lucide-react";
+import { CalendarCheck, Globe, HardHat, Inbox, LayoutDashboard, LucideIcon, Settings } from "lucide-react";
 
 
 export type NavItem = {
@@ -15,6 +15,7 @@ export const navItems: NavItem[] = [
   { label: "Services", href: "/services", icon: HardHat },
   { label: "Website", href: "/website", icon: Globe },
   { label: "Inquiries", href: "/inquiries", icon: Inbox },
+  { label: "Settings", href: "/settings", icon: Settings },
 ];
 
 
@@ -39,6 +40,10 @@ export const pageInformation = {
   "/inquiries": {
     title: "Inquiries",
     breadcrumb: "Inquiries",
+  },
+  "/settings": {
+    title: "Settings",
+    breadcrumb: "Settings",
   },
 };
 

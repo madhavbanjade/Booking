@@ -6,20 +6,23 @@ Keep it short and current. Replace old notes; Git history keeps the old ones.
 ## Now
 
 - **Updated:** 2026-12-09 by Claude
-- **Branch / worktree:** `phase/02-customer-pages-and-content` in `C:\Users\Admin\booking_project`. This is now the only
-  checkout; the Orca worktree `stickleback` was unregistered from Git (its folder may still exist on disk; it holds
-  no unsaved work).
-- **Done:** Phase 02 commit `f79b135` (Codex). Database migrated to `d5b2874e4a90`. Shared agent setup (uncommitted):
-  `AGENTS.md` as the single instruction file, `CLAUDE.md` imports, `CODEX.md` renamed to `WORKFLOW.md`,
-  `.claude/skills/push` pointer, `.claude/commands/start.md`. Admin login: admin@admin.com (password set by owner).
-- **Branch now:** `phase/03-customer-account-and-booking` (from phase 02).
-- **Phase 03 (Claude, uncommitted):** Log in / Create account are a dialog (`website/src/components/site/auth-modal.tsx`)
-  built from the owner's screenshots of the Figma screens. Opens on any page with `?auth=login` or `?auth=signup`
-  (header "Log in", and `/bookings` when signed out). `/bookings` = booking form + "My bookings" for verified users,
-  verify-email prompt otherwise. `/forgot-password` page exists but the Figma login has no link to it.
-  The "I'm not a robot" box is design-only until `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (+ backend `TURNSTILE_SECRET_KEY`) is set;
-  with the key it renders real Cloudflare Turnstile.
-- **Half-done:** All of the above is uncommitted. Not clicked through in a browser yet.
-- **Next step:** Owner sends the `/book` (booking form) screenshot so it can be matched; then test
-  register → verify → book → admin approve end to end.
-- **Open questions:** Next.js reports a known security vulnerability in the installed version; owner to decide on upgrade.
+- **Branch / worktree:** `phase/03-customer-account-and-booking` in `C:\Users\Admin\booking_project` (only checkout).
+  Not pushed yet: the owner chose "commit, review, then `/push`".
+- **Done (phase 03, committed):**
+  - Customer auth dialog, booking flow, brand logo (`1ce973d`).
+  - Redesign "Site signage" on one token file, `shared/tokens.css`, imported by both apps (each `next.config.ts` sets
+    `turbopack.root` to the repo root for this). Fonts: Archivo / Public Sans / JetBrains Mono (`src/lib/fonts.ts`).
+    **Light mode only** (owner removed dark mode); admin `dark:` variant can never match.
+  - Website: shadcn-style `Button`/`Input`; home metrics ship empty (owner-entered only).
+  - Website content trimmed to what the site shows: milestones, credentials, reviews, ratings removed
+    (`backend/app/website.py` drops those keys from older saved content). New `identity.logo_url` (website logo).
+  - Admin: shadcn `Sidebar` (collapsible, Ctrl/Cmd+B), header clock / mailbox / bell, branded loader,
+    simpler Website editor (foldable sections, plain labels, sticky publish bar), new `/settings` page.
+  - Backend: `PATCH /auth/me` (name, email; email change needs current password and re-verification),
+    `POST /auth/change-password`, `?resolved=` filter on admin inquiries, `content.admin` (admin logo, time zone),
+    hidden from the public `/website/content`. 28 tests pass.
+- **Half-done:** Admin screens after login were not seen in a browser by Claude (no credentials); owner checks visually.
+- **Next step:** Review the branch, record the reviewed SHA, then owner sends `/push`.
+- **Open questions:** Admin settings live inside the website content JSON (no migration); a small settings table would
+  avoid edit conflicts with the Website editor. Sidebar collapse state is not remembered across reloads.
+  Next.js security notice: owner decides on upgrade. `.hallmark/` (design-tool notes) is intentionally untracked.

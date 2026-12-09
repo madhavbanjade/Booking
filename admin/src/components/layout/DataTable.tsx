@@ -146,7 +146,7 @@ export function BookingsTable({ data, stats, services, filters, selectedBooking 
               {table.getHeaderGroups().map((group) => (
                 <TableRow key={group.id} className="hover:bg-transparent">
                   {group.headers.map((header) => (
-                    <TableHead key={header.id} className="h-11 px-4 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                    <TableHead key={header.id} className="h-11 px-4 text-xs font-semibold text-muted-foreground">
                       {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
                     </TableHead>
                   ))}
@@ -162,7 +162,7 @@ export function BookingsTable({ data, stats, services, filters, selectedBooking 
                 <TableRow>
                   <TableCell colSpan={columns.length} className="p-0">
                     <div className="flex min-h-[280px] flex-col items-center justify-center px-6 py-10 text-center">
-                      <span className="mb-3 flex size-12 items-center justify-center rounded-full bg-slate-100 text-primary"><Inbox className="size-5" /></span>
+                      <span className="mb-3 flex size-12 items-center justify-center rounded-full bg-muted text-primary"><Inbox className="size-5" /></span>
                       <h2 className="text-base font-semibold">{hasFilters ? "No bookings match your filters" : "No bookings yet"}</h2>
                       <p className="mt-1 max-w-md text-sm text-muted-foreground">
                         {hasFilters ? "Try adjusting your search or clearing the active filters." : "New booking requests will appear here."}
@@ -228,7 +228,7 @@ function BookingDetailsDrawer({ booking, onClose }: { booking: Appointment; onCl
     <Sheet open onOpenChange={(open) => { if (!open) onClose(); }}>
       <SheetContent className="w-full max-w-none gap-0 p-0 sm:w-[min(480px,50vw)]">
         <SheetHeader className="shrink-0 border-b px-6 py-5 pr-14 text-left">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-orange-600">Booking details</p>
+          <p className="text-sm font-semibold text-accent-text">Booking details</p>
           <div className="flex items-center gap-2">
             <SheetTitle className="text-xl font-semibold">Booking #{booking.id}</SheetTitle>
             <StatusBadge status={booking.status} />
@@ -252,7 +252,7 @@ function BookingDetailsDrawer({ booking, onClose }: { booking: Appointment; onCl
           <section className="space-y-3 px-6 py-5">
             <h3 className="text-sm font-medium">Service</h3>
             <div className="flex items-center gap-3">
-              <div className="flex size-12 items-center justify-center rounded-lg bg-orange-50 text-orange-700"><HardHat className="size-5" /></div>
+              <div className="flex size-12 items-center justify-center rounded-lg bg-status-pending-background text-status-pending"><HardHat className="size-5" /></div>
               <div><p className="text-sm font-semibold">{booking.service.title}</p><p className="text-xs text-muted-foreground">Residential service</p></div>
             </div>
           </section>
@@ -267,7 +267,7 @@ function BookingDetailsDrawer({ booking, onClose }: { booking: Appointment; onCl
 
           <section className="space-y-3 px-6 py-5">
             <h3 className="text-sm font-medium">Customer message</h3>
-            <div className="rounded-md border-l-2 border-orange-500 bg-muted/60 p-3 text-sm text-muted-foreground">
+            <div className="rounded-md border-l-2 border-secondary bg-muted/60 p-3 text-sm text-muted-foreground">
               <MessageSquare className="mb-1 size-3.5" />{booking.message || "No message provided."}
             </div>
           </section>

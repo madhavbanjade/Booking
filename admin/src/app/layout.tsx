@@ -1,17 +1,7 @@
 
 import { Metadata } from "next";
 import "./globals.css";
-import { Plus_Jakarta_Sans, Geist } from "next/font/google"
-import { cn } from "@/src/lib/utils";
-
-const geist = Geist({subsets:['latin'],variable:'--font-geist'});
-
-const plusJakartaSana = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ["400", "500"],
-  variable: "--font-plus-jakarta",
-  display: "swap"
-})
+import { fontVariables } from "@/src/lib/fonts";
 
 export const metadata: Metadata = {
   title: "BuildCo Admin",
@@ -27,10 +17,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={cn("h-full", "antialiased", plusJakartaSana.variable, "font-sans", geist.variable)}
-    >
+    <html lang="en" className={`h-full antialiased font-sans ${fontVariables}`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

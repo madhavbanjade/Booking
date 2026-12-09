@@ -17,7 +17,7 @@ const links = [
   { label: "Inquiry", href: "/contact" },
 ];
 
-export function SiteHeader({ identity }: { identity: Pick<SiteIdentity, "name" | "initials"> }) {
+export function SiteHeader({ identity }: { identity: Pick<SiteIdentity, "name" | "initials" | "logo_url"> }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
@@ -52,7 +52,7 @@ export function SiteHeader({ identity }: { identity: Pick<SiteIdentity, "name" |
       <header className={scrolled || menuOpen ? "site-header is-solid" : "site-header"}>
         <div className="site-container site-header-row">
           <Link href="/" className="site-brand" onClick={() => setMenuOpen(false)}>
-            <Image src="/brand/favicon.svg" alt="" width={44} height={44} unoptimized />{identity.name}
+            <Image src={identity.logo_url || "/brand/favicon.svg"} alt="" width={44} height={44} unoptimized />{identity.name}
           </Link>
           <nav
             id="site-navigation"
@@ -106,9 +106,11 @@ export function SiteHeader({ identity }: { identity: Pick<SiteIdentity, "name" |
         </div>
       </header>
       <div className="site-mobile-booking">
-        <BookingLink href="/bookings" className="site-button site-button-accent">
-          <CalendarCheck size={17} aria-hidden /> Book a service
-        </BookingLink>
+        <Button asChild size="lg" className="w-full">
+          <BookingLink href="/bookings">
+            <CalendarCheck aria-hidden /> Book a service
+          </BookingLink>
+        </Button>
       </div>
     </>
   );

@@ -1,3 +1,4 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -8,6 +9,7 @@ const nextConfig: NextConfig = {
     globalNotFound: true, // app/global-not-found.tsx: branded 404 with a real 404 status
   },
   turbopack: {
+    root: path.join(__dirname, ".."), // repo root, so shared/tokens.css (one token file for website and admin) can be imported
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],

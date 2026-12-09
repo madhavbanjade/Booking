@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AUTH_EVENT } from "@/src/components/site/auth-modal";
+import { Button } from "@/src/components/ui/button";
 import { fetchAPI } from "@/src/utils/apiService";
 
 type Me = { email: string; is_email_verified: boolean };
@@ -68,12 +69,12 @@ export function VerifyGate() {
           We sent a verification link to <strong>{email}</strong>. Open it, then come back here.
         </p>
         <div className="site-account-actions">
-          <button type="button" className="site-button site-button-accent" onClick={checkVerified} disabled={busy !== null} autoFocus>
+          <Button type="button" size="lg" onClick={checkVerified} disabled={busy !== null} autoFocus>
             {busy === "check" ? "Checking…" : "I have verified"}
-          </button>
-          <button type="button" className="site-button site-button-plain" onClick={resend} disabled={busy !== null}>
+          </Button>
+          <Button type="button" variant="secondary" size="lg" onClick={resend} disabled={busy !== null}>
             {busy === "resend" ? "Sending…" : "Resend link"}
-          </button>
+          </Button>
         </div>
         {notice && (
           <p className={notice.type === "error" ? "site-form-error" : "site-form-success"} role={notice.type === "error" ? "alert" : "status"}>

@@ -2,6 +2,7 @@
   "identity": {
     "name": "BuildCo",
     "initials": "BC",
+    "logo_url": null,
     "tagline": "Built with care. Managed with clarity. Made for the way Australians live and work.",
     "phone": "1300 284 532",
     "email": "hello@buildco.com.au",
@@ -30,16 +31,6 @@
       "eyebrow": "The BuildCo difference",
       "title": "Built properly. Managed professionally.",
       "description": "Clear expectations, reliable people and workmanship we are proud to stand behind."
-    },
-    "home_history": {
-      "eyebrow": "Company history",
-      "title": "Our journey",
-      "description": "Built one honest project, one lasting relationship and one milestone at a time."
-    },
-    "home_team": {
-      "eyebrow": "Our team",
-      "title": "Meet the people behind your build",
-      "description": "Builders, planners, designers and problem-solvers who care deeply about the details."
     },
     "home_work": {
       "eyebrow": "Recent work",
@@ -96,11 +87,6 @@
       "title": "The team behind BuildCo",
       "description": ""
     },
-    "reviews": {
-      "eyebrow": "Client stories",
-      "title": "Trusted by homeowners and businesses.",
-      "description": "Real feedback from people who trusted BuildCo with their homes, workplaces and important projects."
-    },
     "contact": {
       "eyebrow": "Contact us",
       "title": "Let’s talk about your project.",
@@ -126,29 +112,7 @@
     "value": "15+",
     "label": "years of experience"
   },
-  "metrics": [
-    {
-      "id": "projects",
-      "value": "500+",
-      "label": "projects delivered"
-    },
-    {
-      "id": "rating",
-      "value": "4.9",
-      "label": "average rating"
-    },
-    {
-      "id": "insurance",
-      "value": "100%",
-      "label": "fully insured"
-    }
-  ],
-  "credentials": [
-    "Registered Building Practitioner",
-    "Master Builders Member",
-    "Fully Insured",
-    "VBA Licensed"
-  ],
+  "metrics": [],
   "home_checklist": [
     "Licensed and fully insured",
     "Fixed, written quotes",
@@ -181,44 +145,6 @@
       "id": "support",
       "title": "Warranty & aftercare",
       "description": "Practical support that continues well beyond handover."
-    }
-  ],
-  "milestones": [
-    {
-      "id": "begins",
-      "title": "BuildCo begins",
-      "description": "Two builders, one ute and a shared belief that construction could feel more transparent.",
-      "year": "2009"
-    },
-    {
-      "id": "commercial",
-      "title": "First commercial project",
-      "description": "Our residential reputation opened the door to a major local hospitality fitout.",
-      "year": "2012"
-    },
-    {
-      "id": "growth",
-      "title": "Team grows to 20",
-      "description": "More capability in-house meant tighter quality control and more reliable programs.",
-      "year": "2015"
-    },
-    {
-      "id": "recognition",
-      "title": "Industry recognition",
-      "description": "Awarded for residential renovation excellence and considerate site management.",
-      "year": "2018"
-    },
-    {
-      "id": "home-base",
-      "title": "A new home base",
-      "description": "We opened our Richmond workshop and head office to support a growing pipeline.",
-      "year": "2021"
-    },
-    {
-      "id": "milestone",
-      "title": "500 projects completed",
-      "description": "A milestone built on repeat clients, referrals and the work of an exceptional team.",
-      "year": "2025"
     }
   ],
   "values": [
@@ -424,80 +350,6 @@
       "visible": true
     }
   ],
-  "reviews": [
-    {
-      "id": "ethan-walker",
-      "name": "Ethan Walker",
-      "location": "Carlton",
-      "service": "Commercial Fitout",
-      "category": "Commercial",
-      "quote": "They worked around our trading hours and handed over a polished fitout on schedule with no drama.",
-      "rating": 5,
-      "visible": true
-    },
-    {
-      "id": "olivia-bennett",
-      "name": "Olivia Bennett",
-      "location": "Hawthorn",
-      "service": "Custom Home",
-      "category": "Residential",
-      "quote": "Transparent, responsive and genuinely invested in the outcome. We would build with the team again.",
-      "rating": 5,
-      "visible": true
-    },
-    {
-      "id": "noah-patel",
-      "name": "Noah Patel",
-      "location": "South Yarra",
-      "service": "Bathroom Renovation",
-      "category": "Renovations",
-      "quote": "Professional from the first inspection to the final clean. Every finish feels considered and beautifully done.",
-      "rating": 5,
-      "visible": true
-    },
-    {
-      "id": "mia-thompson",
-      "name": "Mia Thompson",
-      "location": "Williamstown",
-      "service": "Home Extension",
-      "category": "Extensions",
-      "quote": "We always knew what was happening next. The new living area feels like it was part of the original house.",
-      "rating": 5,
-      "visible": true
-    },
-    {
-      "id": "liam-nguyen",
-      "name": "Liam Nguyen",
-      "location": "Richmond",
-      "service": "Roof Repair",
-      "category": "Roofing",
-      "quote": "The quote was clear, the crew arrived when promised and the leak was properly fixed before the next storm.",
-      "rating": 5,
-      "visible": true
-    },
-    {
-      "id": "charlotte-wilson",
-      "name": "Charlotte Wilson",
-      "location": "Brighton",
-      "service": "Kitchen Renovation",
-      "category": "Kitchens",
-      "quote": "BuildCo listened carefully, kept the site tidy and delivered a kitchen that works even better than we imagined.",
-      "rating": 5,
-      "visible": true
-    }
-  ],
-  "ratings": {
-    "label": "Client reviews",
-    "average": 4.9,
-    "caption": "Based on 120 verified reviews",
-    "distribution": [
-      92,
-      6,
-      2,
-      0,
-      0
-    ]
-  },
   "filters": {
     "services": [
       "Residential",
@@ -509,11 +361,6 @@
       "Roofing",
       "Extensions",
       "Commercial"
-    ],
-    "reviews": [
-      "Renovations",
-      "Roofing",
-      "Kitchens"
     ]
   }
 }

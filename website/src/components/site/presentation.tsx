@@ -2,6 +2,7 @@ import { ArrowRight, Check, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Button } from "@/src/components/ui/button";
 import type { SectionCopy, SiteIdentity, WebsiteService } from "@/src/lib/website";
 import { BookingLink } from "./auth-modal";
 import { CurrentYear } from "./current-year";
@@ -73,9 +74,11 @@ export function BookLink({ children, serviceId, arrow = false }: {
   arrow?: boolean;
 }) {
   return (
-    <BookingLink className="site-button site-button-accent" href={serviceId ? "/bookings?service=" + serviceId : "/bookings"}>
-      {children}{arrow && <ArrowRight size={17} aria-hidden />}
-    </BookingLink>
+    <Button asChild size="lg">
+      <BookingLink href={serviceId ? "/bookings?service=" + serviceId : "/bookings"}>
+        {children}{arrow && <ArrowRight aria-hidden />}
+      </BookingLink>
+    </Button>
   );
 }
 
@@ -98,7 +101,7 @@ export function SiteFooter({ identity, services }: { identity: SiteIdentity; ser
       <div className="site-container">
         <div className="site-footer-grid">
           <div>
-            <Link href="/" className="site-brand"><Image src="/brand/favicon.svg" alt="" width={44} height={44} unoptimized />{identity.name}</Link>
+            <Link href="/" className="site-brand"><Image src={identity.logo_url || "/brand/favicon.svg"} alt="" width={44} height={44} unoptimized />{identity.name}</Link>
             <p>{identity.tagline}</p>
             {accounts.length > 0 && (
               <div className="site-social-links">
@@ -127,7 +130,7 @@ export function SiteFooter({ identity, services }: { identity: SiteIdentity; ser
           </div>
         </div>
         <div className="site-footer-end">
-          <span>© <CurrentYear /> {identity.name}. All rights reserved.</span>
+          <span>© <CurrentYear /> {identity.name}</span>
           {identity.legal_line && <span>{identity.legal_line}</span>}
         </div>
       </div>

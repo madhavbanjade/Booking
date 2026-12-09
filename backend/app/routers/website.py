@@ -28,13 +28,12 @@ def _snapshot(db: Session) -> WebsiteSnapshot:
     return WebsiteSnapshot(revision=site.revision, content=WebsiteContentData.model_validate(site.content))
 
 
-@router.get("/website/content", response_model=WebsiteContentData)
+@router.get("/website/content", response_model=WebsiteContentData, response_model_exclude={"admin"})  # admin settings stay private
 def public_content(db: Session = Depends(get_db)):
     content = _snapshot(db).content
     return content.model_copy(update={
         "team": [person for person in content.team if person.visible],
         "projects": [project for project in content.projects if project.visible],
-        "reviews": [review for review in content.reviews if review.visible],
     })
 
 
@@ -102,12 +101,15 @@ def submit_inquiry(data: InquiryCreate, db: Session = Depends(get_db)):
 def list_inquiries(
     page: int = Query(1, ge=1),
     page_size: int = Query(20, ge=1, le=100),
+    resolved: bool | None = None,  # e.g. ?resolved=false for the header mailbox
     db: Session = Depends(get_db),
     admin: User = Depends(require_admin),
 ):
-    total = db.scalar(select(func.count(WebsiteInquiry.id))) or 0
+    where = [] if resolved is None else [WebsiteInquiry.is_resolved == resolved]
+    total = db.scalar(select(func.count(WebsiteInquiry.id)).where(*where)) or 0
     items = db.scalars(
         select(WebsiteInquiry)
+        .where(*where)
         .order_by(WebsiteInquiry.created_at.desc(), WebsiteInquiry.id.desc())
         .offset((page - 1) * page_size)
         .limit(page_size)

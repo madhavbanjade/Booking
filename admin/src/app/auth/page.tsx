@@ -67,7 +67,7 @@ export default function AuthPage() {
         <div className="space-y-8">
             {/* head */}
             <div className="space-y-2">
-                <p className="font-heading text-xs font-semibold uppercase tracking-widest text-secondary-hover">
+                <p className="text-sm font-semibold text-accent-text">
                     Welcome back
                 </p>
 

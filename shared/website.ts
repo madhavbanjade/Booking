@@ -5,14 +5,16 @@ export type SectionCopy = {
 };
 
 export type CopyKey =
-  | "home_hero" | "home_services" | "home_about" | "home_difference" | "home_history"
-  | "home_team" | "home_work" | "home_process" | "home_faq" | "home_cta"
+  | "home_hero" | "home_services" | "home_about" | "home_difference"
+  | "home_work" | "home_process" | "home_faq" | "home_cta"
   | "services" | "service_detail" | "service_booking"
-  | "about" | "story" | "values" | "team" | "reviews" | "contact" | "contact_intro";
+  | "about" | "story" | "values" | "team" | "contact" | "contact_intro";
 
 export type SiteIdentity = {
   name: string;
   initials: string;
+  /** Uploaded logo; null shows the built-in BuildCo logo. */
+  logo_url: string | null;
   tagline: string;
   phone: string;
   email: string;
@@ -36,7 +38,6 @@ export type SiteImages = {
 
 export type Metric = { id: string; value: string; label: string };
 export type TextCard = { id: string; title: string; description: string };
-export type Milestone = TextCard & { year: string };
 export type PublicCard = { id: string; visible: boolean };
 export type Worker = PublicCard & {
   name: string;
@@ -52,21 +53,9 @@ export type Project = PublicCard & {
   location: string;
   image: string;
 };
-export type Review = PublicCard & {
-  name: string;
-  location: string;
-  service: string;
-  category: string;
-  quote: string;
-  rating: number;
-};
 
-export type Ratings = {
-  label: string;
-  average: number;
-  caption: string;
-  distribution: number[];
-};
+/** Admin panel only: returned by the admin endpoint, never by the public one. */
+export type AdminSettings = { logo_url: string | null; time_zone: string };
 
 export type WebsiteContent = {
   identity: SiteIdentity;
@@ -75,19 +64,16 @@ export type WebsiteContent = {
   inspection_label: string;
   experience: Metric;
   metrics: Metric[];
-  credentials: string[];
   home_checklist: string[];
   service_inclusions: string[];
   differences: TextCard[];
-  milestones: Milestone[];
   values: TextCard[];
   process: TextCard[];
   questions: TextCard[];
   team: Worker[];
   projects: Project[];
-  reviews: Review[];
-  ratings: Ratings;
-  filters: { services: string[]; work: string[]; reviews: string[] };
+  filters: { services: string[]; work: string[] };
+  admin?: AdminSettings;
 };
 
 export type WebsiteSnapshot = { revision: number; content: WebsiteContent };

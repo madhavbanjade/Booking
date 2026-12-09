@@ -1,6 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { PageLoader } from "@/src/components/layout/page-loader";
 import { ChevronLeft, ChevronRight, Mail } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/src/components/ui/button";
@@ -37,7 +38,10 @@ export default function WebsiteInquiriesPage() {
       });
       if (!result.success || !result.data) throw new Error(result.error || "Could not update this inquiry.");
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["website-inquiries"] }),
+    onSuccess: () => {
+      window.dispatchEvent(new Event("inquiry-updated")); // header mailbox count
+      return queryClient.invalidateQueries({ queryKey: ["website-inquiries"] });
+    },
   });
   const totalPages = inquiries.data ? Math.max(1, Math.ceil(inquiries.data.total / inquiries.data.page_size)) : 1;
 
@@ -47,7 +51,7 @@ export default function WebsiteInquiriesPage() {
         <h1 className="text-3xl font-bold tracking-tight">Inquiries</h1>
         <p className="mt-1 text-sm text-muted-foreground">Messages submitted on the public contact page.</p>
       </div>
-      {inquiries.isPending && <p role="status">Loading inquiries…</p>}
+      {inquiries.isPending && <PageLoader label="Loading messages…" compact />}
       {inquiries.isError && (
         <div className="rounded-lg border p-4" role="alert">
           <p className="text-destructive">{inquiries.error.message}</p>

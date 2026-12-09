@@ -6,6 +6,8 @@ import { useCallback, useEffect, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import type { WebsiteService } from "@/src/lib/website";
 import { AUTH_EVENT } from "@/src/components/site/auth-modal";
+import { Button } from "@/src/components/ui/button";
+import { Input, NativeSelect, Textarea } from "@/src/components/ui/input";
 import { fetchAPI } from "@/src/utils/apiService";
 
 type Me = { id: number; name: string; email: string; phone: string | null; is_email_verified: boolean };
@@ -45,8 +47,8 @@ export function BookingPortal({ services }: { services: WebsiteService[] }) {
         <h2>Log in to book a service</h2>
         <p className="site-description">You need a BuildCo account to request appointments and track their status.</p>
         <div className="site-account-actions">
-          <Link className="site-button site-button-accent" href="/bookings?auth=login" scroll={false}>Log in</Link>
-          <Link className="site-button site-button-plain" href="/bookings?auth=signup" scroll={false}>Create an account</Link>
+          <Button asChild size="lg"><Link href="/bookings?auth=login" scroll={false}>Log in</Link></Button>
+          <Button asChild variant="secondary" size="lg"><Link href="/bookings?auth=signup" scroll={false}>Create an account</Link></Button>
         </div>
       </div>
     );
@@ -107,17 +109,17 @@ function BookingArea({ services }: { services: WebsiteService[] }) {
       <form className="site-card site-contact-form" onSubmit={submit}>
         <h2>Book a service</h2>
         <label>Service
-          <select name="service_id" defaultValue={preselected} required>
+          <NativeSelect name="service_id" defaultValue={preselected} required>
             <option value="" disabled>Choose a service</option>
             {services.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
-          </select>
+          </NativeSelect>
         </label>
         <div className="site-contact-name">
-          <label>Preferred date<input name="preferred_date" type="date" min={today} required /></label>
-          <label>Preferred time<input name="preferred_time" type="time" required /></label>
+          <label>Preferred date<Input className="num" name="preferred_date" type="date" min={today} required /></label>
+          <label>Preferred time<Input className="num" name="preferred_time" type="time" required /></label>
         </div>
-        <label>Project details (optional)<textarea name="message" rows={5} maxLength={2000} placeholder="Tell us about the job, site access, measurements…" /></label>
-        <button className="site-button site-button-accent" type="submit" disabled={busy}>{busy ? "Sending…" : "Request booking"}</button>
+        <label>Project details (optional)<Textarea name="message" rows={5} maxLength={2000} placeholder="Tell us about the job, site access, measurements…" /></label>
+        <Button type="submit" size="lg" disabled={busy}>{busy ? "Sending…" : "Request booking"}</Button>
         <NoticeLine notice={notice} />
       </form>
 

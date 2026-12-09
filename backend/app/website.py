@@ -3,6 +3,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Annotated
 from urllib.parse import urlsplit
+from zoneinfo import available_timezones
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, EmailStr, Field, StringConstraints, model_validator
 
@@ -44,8 +45,6 @@ class PageCopy(ContentModel):
     home_services: Section
     home_about: Section
     home_difference: Section
-    home_history: Section
-    home_team: Section
     home_work: Section
     home_process: Section
     home_faq: Section
@@ -57,7 +56,6 @@ class PageCopy(ContentModel):
     story: Section
     values: Section
     team: Section
-    reviews: Section
     contact: Section
     contact_intro: Section
 
@@ -65,6 +63,7 @@ class PageCopy(ContentModel):
 class Identity(ContentModel):
     name: ShortText
     initials: str = Field(min_length=1, max_length=4)
+    logo_url: ImageUrl | None = None  # empty = the built-in BuildCo logo
     tagline: LongText
     phone: str = Field(pattern=r"^\+?[0-9 ()-]{3,29}$")
     email: EmailStr
@@ -98,10 +97,6 @@ class TextCard(ContentModel):
     description: LongText
 
 
-class Milestone(TextCard):
-    year: ShortText
-
-
 class PublicCard(ContentModel):
     id: ItemId
     visible: bool = True
@@ -123,26 +118,25 @@ class Project(PublicCard):
     image: ImageUrl
 
 
-class Review(PublicCard):
-    name: ShortText
-    location: ShortText
-    service: ShortText
-    category: ShortText
-    quote: LongText
-    rating: int = Field(ge=1, le=5)
+def _time_zone(value: str) -> str:
+    if value not in available_timezones():
+        raise ValueError("Choose a time zone from the list")
+    return value
 
 
-class Ratings(ContentModel):
-    label: ShortText
-    average: float = Field(ge=0, le=5)
-    caption: ShortText
-    distribution: list[Annotated[int, Field(ge=0, le=100)]] = Field(min_length=5, max_length=5)
+class AdminSettings(ContentModel):
+    """Admin panel only, never sent to the public site."""
+    logo_url: ImageUrl | None = None  # empty = the built-in BuildCo mark
+    time_zone: Annotated[str, AfterValidator(_time_zone)] = "Australia/Melbourne"
 
 
 class Filters(ContentModel):
     services: list[ShortText] = Field(max_length=20)
     work: list[ShortText] = Field(max_length=20)
-    reviews: list[ShortText] = Field(max_length=20)
+
+
+RETIRED_FIELDS = {"credentials", "milestones", "reviews", "ratings"}
+RETIRED_SECTIONS = {"home_history", "home_team", "reviews"}
 
 
 class WebsiteContentData(ContentModel):
@@ -152,25 +146,34 @@ class WebsiteContentData(ContentModel):
     inspection_label: ShortText
     experience: Metric
     metrics: list[Metric] = Field(max_length=8)
-    credentials: list[ShortText] = Field(max_length=12)
     home_checklist: list[ShortText] = Field(max_length=16)
     service_inclusions: list[ShortText] = Field(max_length=20)
     differences: list[TextCard] = Field(max_length=16)
-    milestones: list[Milestone] = Field(max_length=30)
     values: list[TextCard] = Field(max_length=16)
     process: list[TextCard] = Field(max_length=12)
     questions: list[TextCard] = Field(max_length=40)
     team: list[Worker] = Field(max_length=100)
     projects: list[Project] = Field(max_length=100)
-    reviews: list[Review] = Field(max_length=100)
-    ratings: Ratings
     filters: Filters
+    admin: AdminSettings = Field(default_factory=AdminSettings)
+
+    @model_validator(mode="before")
+    @classmethod
+    def drop_retired_fields(cls, data):
+        """Content saved before milestones, credentials and reviews were removed still loads; the old keys are dropped."""
+        if isinstance(data, dict):
+            data = {k: v for k, v in data.items() if k not in RETIRED_FIELDS}
+            if isinstance(data.get("sections"), dict):
+                data["sections"] = {k: v for k, v in data["sections"].items() if k not in RETIRED_SECTIONS}
+            if isinstance(data.get("filters"), dict):
+                data["filters"] = {k: v for k, v in data["filters"].items() if k != "reviews"}
+        return data
 
     @model_validator(mode="after")
     def unique_card_ids(self) -> "WebsiteContentData":
         for collection in (
-            self.metrics, self.differences, self.milestones, self.values, self.process,
-            self.questions, self.team, self.projects, self.reviews,
+            self.metrics, self.differences, self.values, self.process,
+            self.questions, self.team, self.projects,
         ):
             if len({card.id for card in collection}) != len(collection):
                 raise ValueError("Each card in a collection must have a unique ID")
