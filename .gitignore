@@ -1,2 +1,4 @@
 # Next.js build output that lands at the repo root (turbopack.root points here so shared/ can be imported)
 /.next/
+# Hallmark design-tool notes (local only)
+/.hallmark/
