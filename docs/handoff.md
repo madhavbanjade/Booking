@@ -21,6 +21,8 @@ Keep it short and current. Replace old notes; Git history keeps the old ones.
   - Backend: `PATCH /auth/me` (name, email; email change needs current password and re-verification),
     `POST /auth/change-password`, `?resolved=` filter on admin inquiries, `content.admin` (admin logo, time zone),
     hidden from the public `/website/content`. 28 tests pass.
+- **Deploy prep (uncommitted):** new optional `COOKIE_DOMAIN` setting (`config.py`, `auth.py`, `.env.example`) so
+  admin.<domain> sees the login cookie set by api.<domain>. Plan: Neon DB, Render (API), Vercel (website + admin), one custom domain.
 - **Half-done:** Admin screens after login were not seen in a browser by Claude (no credentials); owner checks visually.
 - **Next step:** Review the branch, record the reviewed SHA, then owner sends `/push`.
 - **Open questions:** Admin settings live inside the website content JSON (no migration); a small settings table would
