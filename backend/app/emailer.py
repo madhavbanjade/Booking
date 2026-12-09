@@ -16,14 +16,29 @@ class _PlainText(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.parts: list[str] = []
+        self.href: str | None = None
+        self.skip = False  # <title> repeats the heading; leave it out of the plain text
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag in {"br", "p", "div", "tr", "h1", "h2", "h3", "li"}:
             self.parts.append("\n")
+        if tag == "a":
+            self.href = dict(attrs).get("href")
+        if tag == "title":
+            self.skip = True
+
+    def handle_endtag(self, tag: str) -> None:
+        # Text-only mail apps cannot show a button, so the plain-text part carries the link itself.
+        if tag == "a" and self.href and not self.href.startswith("mailto:"):
+            self.parts.append(self.href)
+        if tag == "a":
+            self.href = None
+        if tag == "title":
+            self.skip = False
 
     def handle_data(self, data: str) -> None:
         value = data.strip()
-        if value:
+        if value and not self.skip:
             self.parts.append(value)
 
 
@@ -67,31 +82,71 @@ def _send(to: str, subject: str, body_html: str) -> None:
         logger.error("SMTP email to %s failed: %s", to, exc)
 
 
-def _layout(preheader: str, heading: str, content: str, button_label: str | None = None, button_url: str | None = None) -> str:
+# Brand colours from shared/tokens.css (email clients cannot read CSS variables).
+_NAVY, _NAVY_2, _ORANGE, _INK, _MUTED, _PAPER, _RULE = "#0b2238", "#00345e", "#fe7100", "#0e2236", "#5b6878", "#f4f6f8", "#e3e8ee"
+_FONT = "'Public Sans','Segoe UI',Arial,Helvetica,sans-serif"
+
+
+def _layout(
+    preheader: str,
+    heading: str,
+    content: str,
+    button_label: str | None = None,
+    button_url: str | None = None,
+    eyebrow: str | None = None,
+) -> str:
+    site = settings.frontend_url.rstrip("/")
+    # The logo is fetched by the mail app, so it only works from a public https site (not localhost).
+    mark = (
+        f'<img src="{escape(site, quote=True)}/brand/logo-mark.png" width="40" height="40" alt="" '
+        'style="display:block;width:40px;height:40px;border:0;border-radius:8px;background:#ffffff">'
+        if site.startswith("https://") else
+        f'<div style="width:40px;height:40px;border-radius:8px;background:{_ORANGE};color:{_INK};'
+        'font-size:18px;font-weight:800;line-height:40px;text-align:center">B</div>'
+    )
     button = ""
     if button_label and button_url:
+        # Table button: renders in Outlook too. The raw URL (with its token) is never printed in the email body.
         button = (
-            '<p style="margin:28px 0">'
-            f'<a href="{escape(button_url, quote=True)}" style="display:inline-block;background:#17365d;color:#ffffff;'
-            'padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:600">'
-            f"{escape(button_label)}</a></p>"
-            '<p style="font-size:12px;color:#667085">If the button does not work, copy this link:<br>'
-            f"{escape(button_url)}</p>"
+            '<table role="presentation" cellspacing="0" cellpadding="0" style="margin:32px 0 8px"><tr>'
+            f'<td style="border-radius:10px;background:{_ORANGE}">'
+            f'<a href="{escape(button_url, quote=True)}" style="display:inline-block;padding:15px 30px;border-radius:10px;'
+            f'background:{_ORANGE};color:{_INK};font-family:{_FONT};font-size:16px;font-weight:700;text-decoration:none">'
+            f"{escape(button_label)} &rarr;</a></td></tr></table>"
+            f'<p style="margin:0;color:{_MUTED};font-size:13px;line-height:1.6">Button not working? Open the BuildCo website '
+            "and request a new link from the sign-in screen.</p>"
         )
+    label = (
+        f'<p style="margin:0 0 10px;color:#c2570a;font-size:13px;font-weight:700;letter-spacing:.2px">{escape(eyebrow)}</p>'
+        if eyebrow else ""
+    )
     return (
-        '<!doctype html><html><body style="margin:0;padding:0;background:#f3f6fa;color:#182230;'
-        'font-family:Arial,Helvetica,sans-serif">'
+        f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        f'<meta name="color-scheme" content="light"><title>{escape(heading)}</title></head>'
+        f'<body style="margin:0;padding:0;background:{_PAPER};color:{_INK};font-family:{_FONT}">'
         f'<div style="display:none;max-height:0;overflow:hidden;opacity:0">{escape(preheader)}</div>'
-        '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f3f6fa;padding:32px 12px">'
-        '<tr><td align="center"><table role="presentation" width="600" cellspacing="0" cellpadding="0" '
-        'style="width:100%;max-width:600px;background:#ffffff;border:1px solid #e4e9f0;border-radius:10px;overflow:hidden">'
-        '<tr><td style="background:#17365d;padding:22px 32px;color:#ffffff;font-size:18px;font-weight:700;letter-spacing:.3px">BuildCo</td></tr>'
-        '<tr><td style="padding:32px">'
-        f'<h1 style="margin:0 0 20px;color:#172b4d;font-size:24px;line-height:1.3">{escape(heading)}</h1>'
-        f'<div style="font-size:15px;line-height:1.7;color:#475467">{content}</div>{button}'
-        '<p style="margin:28px 0 0;padding-top:18px;border-top:1px solid #e9edf2;color:#667085;font-size:12px;line-height:1.6">'
-        'This is an automated message from BuildCo. If you need help, please contact our team.</p>'
-        '</td></tr></table><p style="margin:16px 0 0;color:#98a2b3;font-size:11px">&copy; BuildCo</p>'
+        f'<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:{_PAPER};padding:32px 12px">'
+        '<tr><td align="center">'
+        '<table role="presentation" width="600" cellspacing="0" cellpadding="0" '
+        f'style="width:100%;max-width:600px;background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(11,34,56,.08)">'
+        # Header: navy band with the mark, name, and an orange rule underneath.
+        f'<tr><td style="background:{_NAVY};background-image:linear-gradient(90deg,{_NAVY},{_NAVY_2});padding:24px 36px">'
+        '<table role="presentation" cellspacing="0" cellpadding="0"><tr>'
+        f'<td style="vertical-align:middle">{mark}</td>'
+        f'<td style="vertical-align:middle;padding-left:12px;color:#ffffff;font-size:20px;font-weight:800;letter-spacing:-.2px">BuildCo</td>'
+        '</tr></table></td></tr>'
+        f'<tr><td style="height:4px;line-height:4px;font-size:0;background:{_ORANGE}">&nbsp;</td></tr>'
+        # Body
+        '<tr><td style="padding:40px 36px 36px">'
+        f'{label}<h1 style="margin:0 0 20px;color:{_INK};font-size:28px;line-height:1.2;font-weight:800;letter-spacing:-.4px">{escape(heading)}</h1>'
+        f'<div style="font-size:16px;line-height:1.7;color:#3d4b5c">{content}</div>{button}'
+        '</td></tr>'
+        # Footer inside the card
+        f'<tr><td style="padding:22px 36px;background:#f8fafc;border-top:1px solid {_RULE};color:{_MUTED};font-size:12px;line-height:1.7">'
+        "This is an automated message from BuildCo, so replies are not monitored. "
+        f'Need help? Visit <a href="{escape(site, quote=True)}" style="color:{_INK};font-weight:600">our website</a> to get in touch.'
+        '</td></tr></table>'
+        f'<p style="margin:18px 0 0;color:#98a2b3;font-size:11px">&copy; BuildCo &middot; Building and renovation</p>'
         '</td></tr></table></body></html>'
     )
 
@@ -113,7 +168,7 @@ def send_verification_email(to: str, name: str, token: str) -> None:
         f"<p>Hello {escape(name)},</p><p>Thanks for creating a BuildCo account. Confirm your email address to start booking our services.</p>"
         '<p style="font-size:13px;color:#667085">This verification link expires in 24 hours. If you did not create an account, you can ignore this email.</p>'
     )
-    _send(to, "Confirm your BuildCo email address", _layout("Confirm your email to finish setting up your account.", "Verify your email", content, "Verify email", link))
+    _send(to, "Confirm your BuildCo email address", _layout("Confirm your email to finish setting up your account.", "Verify your email", content, "Verify email", link, eyebrow="Account"))
 
 
 def send_password_reset_email(to: str, name: str, token: str) -> None:
@@ -122,7 +177,7 @@ def send_password_reset_email(to: str, name: str, token: str) -> None:
         f"<p>Hello {escape(name)},</p><p>We received a request to reset the password for your BuildCo account.</p>"
         '<p style="font-size:13px;color:#667085">This link expires in 30 minutes. If you did not request a reset, you can ignore this email; your password will remain unchanged.</p>'
     )
-    _send(to, "Reset your BuildCo password", _layout("Use the secure link to reset your password.", "Password reset", content, "Reset password", link))
+    _send(to, "Reset your BuildCo password", _layout("Use the secure link to reset your password.", "Reset your password", content, "Reset password", link, eyebrow="Security"))
 
 
 def send_booking_received(to: str, name: str, service_title: str, preferred_date: date, preferred_time: time) -> None:
@@ -135,7 +190,7 @@ def send_booking_received(to: str, name: str, service_title: str, preferred_date
         '<td style="padding:8px 0"><span style="display:inline-block;background:#fff1c2;color:#8a4b08;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600">Pending review</span></td></tr>'
         "</table><p>Thank you for choosing BuildCo.</p>"
     )
-    _send(to, "We received your BuildCo booking request", _layout("Your booking request is now pending review.", "Booking request received", content))
+    _send(to, "We received your BuildCo booking request", _layout("Your booking request is now pending review.", "Booking request received", content, eyebrow="Booking"))
 
 
 def send_admin_new_booking(customer_name: str, customer_email: str, service_title: str, preferred_date: date, preferred_time: time, message: str | None) -> None:
@@ -149,12 +204,13 @@ def send_admin_new_booking(customer_name: str, customer_email: str, service_titl
         "</table>"
         f'<p style="margin-bottom:4px;font-weight:600;color:#344054">Customer message</p><blockquote style="margin:0;padding:12px 16px;border-left:3px solid #f79009;background:#fffaf2;color:#475467">{escape(message or "No message provided.")}</blockquote>'
     )
-    _send(settings.admin_notify_email, "New BuildCo booking request", _layout("A customer submitted a new service request.", "New booking request", content))
+    _send(settings.admin_notify_email, "New BuildCo booking request", _layout("A customer submitted a new service request.", "New booking request", content, eyebrow="Admin"))
 
 
 def send_status_update(to: str, name: str, service_title: str, status: str, admin_note: str | None) -> None:
     decision = status.capitalize()
-    tone = "#067647" if status == "approved" else "#b42318"
+    # approved / completed read as good news (green); rejected in red.
+    tone, soft = ("#b42318", "#fdecea") if status == "rejected" else ("#067647", "#e7f6ec")
     note = (
         '<div style="margin-top:20px;padding:14px 16px;border-left:3px solid #f79009;background:#fffaf2">'
         '<p style="margin:0 0 6px;font-weight:600;color:#344054">Note from our team</p>'
@@ -163,7 +219,7 @@ def send_status_update(to: str, name: str, service_title: str, status: str, admi
     )
     content = (
         f"<p>Hello {escape(name)},</p><p>There’s an update about your BuildCo booking for <strong>{escape(service_title)}</strong>.</p>"
-        f'<p style="margin:20px 0"><span style="display:inline-block;background:#f2f4f7;color:{tone};padding:6px 12px;border-radius:20px;font-weight:700">{escape(decision)}</span></p>'
+        f'<p style="margin:20px 0"><span style="display:inline-block;background:{soft};color:{tone};padding:6px 12px;border-radius:20px;font-weight:700">{escape(decision)}</span></p>'
         f"{note}<p>Thank you for choosing BuildCo.</p>"
     )
-    _send(to, f"Your BuildCo booking was {status}", _layout(f"Your booking has been {status}.", f"Booking {decision.lower()}", content))
+    _send(to, f"Your BuildCo booking was {status}", _layout(f"Your booking has been {status}.", f"Booking {decision.lower()}", content, eyebrow="Booking update"))

@@ -27,3 +27,11 @@ has its own button) and slides up after 32px of scroll, using the header's exist
 `visibility`, so it is out of the tab order and the accessibility tree; reduced motion turns the slide off. Desktop
 unaffected (bar is phone-only). Checked at 390px locally and live: hidden at top, shown after scroll, hidden again at top.
 ESLint clean. Note: a page too short to scroll 32px never shows the bar; the menu and hero still offer booking.
+
+Follow-up `8db1ee7` (reviewed): customer and admin emails redesigned (brand header with logo, orange table button,
+eyebrow labels). The "copy this link" fallback that printed the full URL and token is removed; the token is only in the
+button's `href`, and the plain-text part carries the link for text-only mail apps. "Completed" status is green (was red).
+Checks: 28 pytest tests pass, incl. a new assertion that the verification token is not visible text; names and URLs stay
+HTML-escaped (`<b>` and `&` in a name, `&` in a token); the reset token is also absent from visible text; the logo URL
+`/brand/logo-mark.png` returns 200 on the live website; rendered at 700px and 375px. Live after Render redeploys `main`;
+links and logo need `FRONTEND_URL` set on Render (otherwise links point to localhost and an orange "B" replaces the logo).
