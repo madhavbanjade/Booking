@@ -9,3 +9,15 @@ Begin after review of [Phase 03](03-customer-account-and-booking.md) on a new ph
 | Customer website | Compare all implemented screens with the approved Figma references. Check navigation, responsive layouts, keyboard access, forms, production build, and measured performance. |
 
 The final audit records the verified page list, regression results, end-to-end checks, and any outstanding owner decisions or environment gaps.
+
+## Audit · checkpoint 2026-12-09 (Claude)
+
+Review covers `6575100..` the branch head given to the owner at push time: deployment and phone layout. Not the full phase 04 audit.
+
+| App | Behaviour changed | Checks |
+| --- | --- | --- |
+| Deployment | API on Render; website and admin on Vercel (`*.vercel.app`, no custom domain). Each Next app rewrites `/api/*` to `API_URL`; the browser uses `NEXT_PUBLIC_API_URL=/api`, so the login cookie is first-party. Website server code now calls `API_URL` directly, as the admin already did. `.vercelignore` keeps `backend/` and `.env` files out of CLI uploads. | Both production builds pass. Live: `/api/health`, `/api/health/db` OK through both apps; wrong-password login returns 401; logged-out `/dashboard` redirects to `/auth`. Every frontend endpoint matches a backend route exactly (no trailing-slash redirect that would bypass the proxy). 28 pytest tests pass. |
+| Customer website | Phone menu: orange toggle whose bars fold into an X, full-screen navy panel with numbered links, booking, log in and contact; page scroll locked, Escape closes. Every page banner has a photo (per-page defaults). Phone heroes: photo on top, text on a darker fade; opaque header on scroll; filter chips in one swipeable row; "why us" cards one per row. | Screenshots at 390px (phone emulation) and 1280px: no horizontal overflow; desktop unchanged apart from banner photos. ESLint clean on changed files. |
+
+Not yet checked: a real login, booking and admin approval on the live site (needs the owner's credentials); Figma comparison,
+keyboard pass and measured performance from the phase plan. Banner photos are fixed in code, not editable in the admin.

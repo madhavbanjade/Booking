@@ -14,7 +14,7 @@ const banner = {
 export default function BookingsPage() {
   return (
     <>
-      <PageBanner copy={banner} />
+      <PageBanner copy={banner} image="/images/crew-on-site.webp" />
       <section className="site-section">
         <div className="site-container">
           <Suspense fallback={<SiteLoading banner={false} />}>

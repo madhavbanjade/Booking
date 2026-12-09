@@ -6,8 +6,8 @@ Keep it short and current. Replace old notes; Git history keeps the old ones.
 ## Now
 
 - **Updated:** 2026-12-09 by Claude
-- **Branch / worktree:** `phase/03-customer-account-and-booking` in `C:\Users\Admin\booking_project` (only checkout).
-  Not pushed yet: the owner chose "commit, review, then `/push`".
+- **Branch / worktree:** `phase/04-end-to-end-review` in `C:\Users\Admin\booking_project` (only checkout).
+  Phase 03 is merged into `main` (PR #3, `6575100`).
 - **Done (phase 03, committed):**
   - Customer auth dialog, booking flow, brand logo (`1ce973d`).
   - Redesign "Site signage" on one token file, `shared/tokens.css`, imported by both apps (each `next.config.ts` sets
@@ -23,10 +23,15 @@ Keep it short and current. Replace old notes; Git history keeps the old ones.
     hidden from the public `/website/content`. 28 tests pass.
 - **Deploy prep (committed `57922f2`, reviewed):** new optional `COOKIE_DOMAIN` setting (`config.py`, `auth.py`, `.env.example`) so
   admin.<domain> sees the login cookie set by api.<domain>. Plan: Neon DB, Render (API), Vercel (website + admin), one custom domain.
+- **Deployed 2026-12-09 (phase 04 branch):** API on Render `https://booking-sthp.onrender.com`;
+  website `https://buildco-website-two.vercel.app`, admin `https://buildco-admin.vercel.app` (Vercel projects
+  `buildco-website` / `buildco-admin`, root dirs `website` / `admin`, deployed with the CLI from the repo root, no Git link).
+  Each Next app rewrites `/api/*` to `API_URL`; browser uses `NEXT_PUBLIC_API_URL=/api` so the login cookie is first-party.
+  Render must have `COOKIE_DOMAIN` empty. Redeploy: `vercel deploy --prod` from the repo root with that project linked.
 - **Half-done:** Admin screens after login were not seen in a browser by Claude (no credentials); owner checks visually.
-- **Reviewed:** branch head = the commit that records this line (docs only on top of `57922f2`). Owner sends `/push`.
-- **Next step after push:** merge to `main`, then deploy (Neon → Render API → Vercel website + admin, custom domain,
-  `COOKIE_DOMAIN=.<domain>`, `COOKIE_SECURE=true`).
+- **Phone layout (phase 04, `42398c8`):** full-screen menu, photo banners on every page, phone hero/header/filter/card fixes.
+- **Reviewed:** branch head = the commit that records this line (docs only on top of `42398c8`); audit in the phase 04 doc. Owner sends `/push`.
+- **Next step:** owner tests login, booking and admin approval on the live site; then the rest of the phase 04 review.
 - **Open questions:** Admin settings live inside the website content JSON (no migration); a small settings table would
   avoid edit conflicts with the Website editor. Sidebar collapse state is not remembered across reloads.
   Next.js security notice: owner decides on upgrade. `.hallmark/` (design-tool notes) is intentionally untracked.
