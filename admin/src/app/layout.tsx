@@ -17,7 +17,11 @@ export const metadata: Metadata = {
   title: "BuildCo Admin",
   description: "Construction service booking administration",
   icons: {
-    icon: "/brand/favicon.svg",
+    icon: [
+      { url: "/brand/favicon.svg", type: "image/svg+xml" },
+      { url: "/brand/favicon-32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: "/brand/apple-icon.png",
   },
 };
 

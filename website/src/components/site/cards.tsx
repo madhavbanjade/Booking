@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import type { Review, WebsiteService, Worker } from "@/src/lib/website";
+import type { WebsiteService, Worker } from "@/src/lib/website";
 import { SiteImage } from "./media";
 
 export function ServiceCards({ services, badges = false }: { services: WebsiteService[]; badges?: boolean }) {
@@ -30,7 +30,8 @@ export function ServiceCards({ services, badges = false }: { services: WebsiteSe
 export function TeamCards({ people, showDetails = false }: { people: Worker[]; showDetails?: boolean }) {
   return (
     <div className="site-team-grid">
-      {people.map((person) => {
+      {/* Owner's choice: show only the first 4 team members (order comes from the admin). */}
+      {people.slice(0, 4).map((person) => {
         const hasSocialLinks = Boolean(person.linkedin_url || person.instagram_url);
         const hasDetails = showDetails && Boolean(person.bio || hasSocialLinks);
 
@@ -56,25 +57,5 @@ export function TeamCards({ people, showDetails = false }: { people: Worker[]; s
         );
       })}
     </div>
-  );
-}
-
-export function Stars({ rating }: { rating: number }) {
-  return <span className="site-stars" role="img" aria-label={rating + " out of 5 stars"}>{"★".repeat(rating)}{"☆".repeat(5 - rating)}</span>;
-}
-
-export function ReviewCard({ review }: { review: Review }) {
-  const initials = review.name.split(/\s+/).slice(0, 2).map((part) => part[0]).join("");
-
-  return (
-    <article className="site-card site-review-card">
-      <span className="site-quote-mark" aria-hidden>❞</span>
-      <Stars rating={review.rating} />
-      <blockquote>“{review.quote}”</blockquote>
-      <div className="site-review-person">
-        <span aria-hidden>{initials}</span>
-        <div><h3>{review.name}</h3><p>{review.location} · {review.service}</p></div>
-      </div>
-    </article>
   );
 }

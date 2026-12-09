@@ -3,7 +3,7 @@ import {
   Handshake, House, ShieldCheck, Sparkles, Star, Timer,
 } from "lucide-react";
 import Link from "next/link";
-import { ReviewCard, ServiceCards, Stars, TeamCards } from "@/src/components/site/cards";
+import { ServiceCards } from "@/src/components/site/cards";
 import { ProjectGallery } from "@/src/components/site/collections";
 import { SiteImage } from "@/src/components/site/media";
 import { Suspense } from "react";
@@ -25,7 +25,7 @@ async function HomeContent() {
   const [website, catalog] = await Promise.all([getWebsiteContent(), getWebsiteServices()]);
   if (!website.success) return <SiteUnavailable />;
 
-  const { sections: copy, identity, images, ratings, filters, experience } = website.data;
+  const { sections: copy, identity, images, filters, experience } = website.data;
   const services = catalog.data ?? [];
   const featured = services.filter((service) => service.featured)
     .sort((first, second) => (first.featured_order ?? 10000) - (second.featured_order ?? 10000));
@@ -114,49 +114,6 @@ async function HomeContent() {
               );
             })}
           </div>
-        </div>
-      </section>
-
-      <section className="site-section">
-        <div className="site-container">
-          <SectionHeading copy={copy.home_history} center />
-          <ol className="site-timeline">
-            {website.data.milestones.map((item) => (
-              <li key={item.id}>
-                <div className="site-card">
-                  <strong>{item.year}</strong><h3>{item.title}</h3><p>{item.description}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="site-section site-tone-mist">
-        <div className="site-container">
-          <SectionHeading copy={copy.home_team} split />
-          <TeamCards people={website.data.team} showDetails />
-        </div>
-      </section>
-
-      <section className="site-section site-tone-mist">
-        <div className="site-container site-home-reviews">
-          <div className="site-home-rating">
-            <h2 className="site-eyebrow">{ratings.label}</h2>
-            <strong>{ratings.average.toFixed(1)}</strong>
-            <Stars rating={Math.round(ratings.average)} />
-            <p>{ratings.caption}</p>
-            <div className="site-rating-bars" aria-hidden>
-              {ratings.distribution.map((value, index) => (
-                <div key={index}><small>{5 - index}</small><span><i style={{ width: value + "%" }} /></span></div>
-              ))}
-            </div>
-          </div>
-          {website.data.reviews.length > 0 && (
-            <div className="site-review-strip" tabIndex={0} role="region" aria-label={ratings.label}>
-              {website.data.reviews.map((review) => <ReviewCard key={review.id} review={review} />)}
-            </div>
-          )}
         </div>
       </section>
 

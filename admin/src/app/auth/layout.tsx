@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { HardHat} from "lucide-react";
+import Image from "next/image";
 
 
 interface AuthLayoutProps{
@@ -20,13 +20,7 @@ export default function AuthLayout({children}: Readonly<AuthLayoutProps>){
 
 
                 <div className="relative z-10 flex items-center gap-3">
-          <div className="flex size-10 items-center justify-center rounded-lg bg-background text-primary">
-            {/* change to this with your real logo */}
-            <HardHat
-              className="size-5"
-              aria-hidden="true"
-            />
-          </div>
+          <Image src="/brand/favicon.svg" alt="" width={40} height={40} unoptimized className="size-10" />
 
           <span className="font-heading text-xl font-bold">
             BuildCo
@@ -56,12 +50,7 @@ export default function AuthLayout({children}: Readonly<AuthLayoutProps>){
             {/* right side */}
             <section className="flex min-h-svh flex-col bg-card">
   <div className="flex items-center gap-3 p-6 lg:hidden">
-          <div className="flex size-10 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <HardHat
-              className="size-5"
-              aria-hidden="true"
-            />
-          </div>
+          <Image src="/brand/logo-mark.svg" alt="" width={40} height={40} unoptimized className="size-10" />
 
           <span className="font-heading text-xl font-bold text-primary">
             BuildCo

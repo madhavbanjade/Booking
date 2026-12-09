@@ -1,7 +1,8 @@
 "use client"
 
 import { cn } from "@/src/lib/utils";
-import { HardHat, LogOut, Menu } from "lucide-react";
+import { LogOut, Menu } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Avatar, AvatarFallback } from "../ui/avatar";
@@ -16,9 +17,7 @@ import { useNavCounts } from "@/src/hooks/booking-counts";
 function Logo({ mobile = false }) {
     return (
         <Link href="/dashboard" className="flex items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                <HardHat className="size-5" />
-            </span>
+            <Image src="/brand/logo-mark.svg" alt="" width={40} height={40} unoptimized className="size-10 shrink-0" />
             <span className={cn("font-heading text-xl font-bold text-primary", !mobile && "hidden xl:inline")}>
                 BuildCo
             </span>

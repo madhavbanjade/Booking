@@ -1,11 +1,15 @@
 import { ArrowRight, Check, Phone } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { SectionCopy, SiteIdentity, WebsiteService } from "@/src/lib/website";
+import { BookingLink } from "./auth-modal";
+import { CurrentYear } from "./current-year";
 import { SiteImage } from "./media";
+import { PageLoader } from "./page-loader";
 
-export function SiteLoading() {
-  return <div className="site-loading" role="status">Loading BuildCo…</div>;
+export function SiteLoading({ banner = true }: { banner?: boolean }) {
+  return <PageLoader banner={banner} />;
 }
 
 export function SiteUnavailable() {
@@ -69,9 +73,9 @@ export function BookLink({ children, serviceId, arrow = false }: {
   arrow?: boolean;
 }) {
   return (
-    <Link className="site-button site-button-accent" href={serviceId ? "/bookings?service=" + serviceId : "/bookings"}>
+    <BookingLink className="site-button site-button-accent" href={serviceId ? "/bookings?service=" + serviceId : "/bookings"}>
       {children}{arrow && <ArrowRight size={17} aria-hidden />}
-    </Link>
+    </BookingLink>
   );
 }
 
@@ -94,7 +98,7 @@ export function SiteFooter({ identity, services }: { identity: SiteIdentity; ser
       <div className="site-container">
         <div className="site-footer-grid">
           <div>
-            <Link href="/" className="site-brand"><span aria-hidden="true">{identity.initials}</span>{identity.name}</Link>
+            <Link href="/" className="site-brand"><Image src="/brand/favicon.svg" alt="" width={44} height={44} unoptimized />{identity.name}</Link>
             <p>{identity.tagline}</p>
             {accounts.length > 0 && (
               <div className="site-social-links">
@@ -106,7 +110,6 @@ export function SiteFooter({ identity, services }: { identity: SiteIdentity; ser
             <h2>Quick links</h2>
             <Link href="/about">About us</Link>
             <Link href="/services">Services</Link>
-            <Link href="/reviews">Reviews</Link>
             <Link href="/contact">Contact</Link>
           </div>
           <div>
@@ -124,7 +127,7 @@ export function SiteFooter({ identity, services }: { identity: SiteIdentity; ser
           </div>
         </div>
         <div className="site-footer-end">
-          <span>© {new Date().getFullYear()} {identity.name}. All rights reserved.</span>
+          <span>© <CurrentYear /> {identity.name}. All rights reserved.</span>
           {identity.legal_line && <span>{identity.legal_line}</span>}
         </div>
       </div>

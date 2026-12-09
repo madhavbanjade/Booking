@@ -19,7 +19,7 @@ export default function AboutPage() {
 async function AboutContent() {
   const website = await getWebsiteContent();
   if (!website.success) return <SiteUnavailable />;
-  const { sections: copy, images, values, team, credentials } = website.data;
+  const { sections: copy, images, values, team } = website.data;
 
   return (
     <>
@@ -54,13 +54,6 @@ async function AboutContent() {
           <TeamCards people={team} />
         </div>
       </section>
-      {credentials.length > 0 && (
-        <section className="site-credentials site-tone-navy" aria-label="Credentials">
-          <div className="site-container">
-            {credentials.map((credential, index) => <span key={index}>{credential}</span>)}
-          </div>
-        </section>
-      )}
     </>
   );
 }

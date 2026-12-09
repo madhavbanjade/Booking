@@ -2,8 +2,8 @@
 
 import { Maximize2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import type { Project, Ratings, Review, WebsiteService } from "@/src/lib/website";
-import { ReviewCard, ServiceCards, Stars } from "./cards";
+import type { Project, WebsiteService } from "@/src/lib/website";
+import { ServiceCards } from "./cards";
 import { SiteImage } from "./media";
 
 function Filters({ allLabel, labels, value, onChange }: {
@@ -84,46 +84,6 @@ export function ProjectGallery({ projects, labels }: { projects: Project[]; labe
           </div>
         )}
       </dialog>
-    </>
-  );
-}
-
-export function ReviewDirectory({ reviews, ratings, labels }: {
-  reviews: Review[];
-  ratings: Ratings;
-  labels: string[];
-}) {
-  const [category, setCategory] = useState("");
-  const [limit, setLimit] = useState(6);
-  const visible = category ? reviews.filter((review) => review.category === category) : reviews;
-
-  return (
-    <>
-      <div className="site-review-summary">
-        <div className="site-rating-summary">
-          <strong>{ratings.average.toFixed(1)}</strong>
-          <div><Stars rating={Math.round(ratings.average)} /><p>{ratings.caption}</p></div>
-        </div>
-        <Filters
-          allLabel="All services"
-          labels={labels}
-          value={category}
-          onChange={(choice) => {
-            setCategory(choice);
-            setLimit(6);
-          }}
-        />
-      </div>
-      {visible.length ? (
-        <div className="site-review-grid">
-          {visible.slice(0, limit).map((review) => <ReviewCard key={review.id} review={review} />)}
-        </div>
-      ) : <p className="site-empty">No reviews are in this category.</p>}
-      {visible.length > limit && (
-        <div className="site-section-action">
-          <button className="site-button site-button-plain" type="button" onClick={() => setLimit(limit + 6)}>Load more reviews</button>
-        </div>
-      )}
     </>
   );
 }

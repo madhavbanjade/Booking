@@ -1,22 +1,44 @@
 "use client";
 
-import { CalendarCheck, Menu, X } from "lucide-react";
+import { CalendarCheck, LogIn, LogOut, Menu, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Button } from "@/src/components/ui/button";
 import type { SiteIdentity } from "@/src/lib/website";
+import { fetchAPI } from "@/src/utils/apiService";
+import { AUTH_EVENT, BookingLink } from "./auth-modal";
 
 const links = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
   { label: "About", href: "/about" },
-  { label: "Our Team", href: "/about#team" },
-  { label: "Reviews", href: "/reviews", wide: true },
-  { label: "Contact", href: "/contact", wide: true },
+  { label: "Inquiry", href: "/contact" },
 ];
 
 export function SiteHeader({ identity }: { identity: Pick<SiteIdentity, "name" | "initials"> }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
+  const [signedIn, setSignedIn] = useState(false);
+  const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+
+  // Header shows "Sign out" instead of "Log in" while a session exists.
+  useEffect(() => {
+    const load = () => fetchAPI("auth/me").then((res) => setSignedIn(res.success));
+    void load();
+    window.addEventListener(AUTH_EVENT, load);
+    return () => window.removeEventListener(AUTH_EVENT, load);
+  }, []);
+
+  async function signOut() {
+    setMenuOpen(false);
+    await fetchAPI("auth/logout", { method: "POST" });
+    window.dispatchEvent(new Event(AUTH_EVENT)); // header, /bookings and the verify pop-up all re-check
+    router.refresh();
+  }
 
   useEffect(() => {
     const checkScroll = () => setScrolled(window.scrollY > 32);
@@ -30,8 +52,47 @@ export function SiteHeader({ identity }: { identity: Pick<SiteIdentity, "name" |
       <header className={scrolled || menuOpen ? "site-header is-solid" : "site-header"}>
         <div className="site-container site-header-row">
           <Link href="/" className="site-brand" onClick={() => setMenuOpen(false)}>
-            <span aria-hidden="true">{identity.initials}</span>{identity.name}
+            <Image src="/brand/favicon.svg" alt="" width={44} height={44} unoptimized />{identity.name}
           </Link>
+          <nav
+            id="site-navigation"
+            className={menuOpen ? "site-nav is-open" : "site-nav"}
+            aria-label="Main navigation"
+            onKeyDown={(event) => {
+              if (event.key === "Escape") setMenuOpen(false);
+            }}
+          >
+            <div className="site-nav-track">
+              {links.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isCurrent(link.href) ? "page" : undefined}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          </nav>
+          <div className="site-header-actions">
+            {signedIn ? (
+              <Button variant="outline" onClick={signOut} aria-label="Sign out">
+                <LogOut aria-hidden /> <span className="site-header-label">Sign out</span>
+              </Button>
+            ) : (
+              <Button variant="outline" asChild>
+                <Link href={pathname + "?auth=login"} scroll={false} onClick={() => setMenuOpen(false)} aria-label="Log in">
+                  <LogIn aria-hidden /> <span className="site-header-label">Log in</span>
+                </Link>
+              </Button>
+            )}
+            <Button asChild className="site-header-book">
+              <BookingLink href="/bookings" onClick={() => setMenuOpen(false)}>
+                <CalendarCheck aria-hidden /> Book a service
+              </BookingLink>
+            </Button>
+          </div>
           <button
             className="site-menu-toggle"
             type="button"
@@ -42,28 +103,12 @@ export function SiteHeader({ identity }: { identity: Pick<SiteIdentity, "name" |
             {menuOpen ? <X aria-hidden size={21} /> : <Menu aria-hidden size={21} />}
             {menuOpen ? "Close" : "Menu"}
           </button>
-          <nav
-            id="site-navigation"
-            className={menuOpen ? "site-nav is-open" : "site-nav"}
-            aria-label="Main navigation"
-            onKeyDown={(event) => {
-              if (event.key === "Escape") setMenuOpen(false);
-            }}
-          >
-            {links.map((link) => (
-              <Link key={link.href} className={link.wide ? "site-wide-nav" : undefined} href={link.href} onClick={() => setMenuOpen(false)}>
-                {link.label}
-              </Link>
-            ))}
-            <Link className="site-login-link" href="/bookings?login=1" onClick={() => setMenuOpen(false)}>Log in</Link>
-            <Link className="site-button site-button-accent" href="/bookings" onClick={() => setMenuOpen(false)}>Book a service</Link>
-          </nav>
         </div>
       </header>
       <div className="site-mobile-booking">
-        <Link href="/bookings" className="site-button site-button-accent">
+        <BookingLink href="/bookings" className="site-button site-button-accent">
           <CalendarCheck size={17} aria-hidden /> Book a service
-        </Link>
+        </BookingLink>
       </div>
     </>
   );
