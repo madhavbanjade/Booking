@@ -33,9 +33,9 @@ Keep it short and current. Replace old notes; Git history keeps the old ones.
 - **Sticky booking bar (`2b6176e`):** phone bar shows only after scrolling; live on Vercel.
 - **Emails redesigned (`8db1ee7`, reviewed):** brand header with logo, orange button, no raw link/token printed in the HTML;
   plain-text part still carries the link; completed bookings shown green. Goes live when Render redeploys `main`.
-- **Brevo email (not reviewed yet):** `BREVO_API_KEY` sends mail over HTTPS (Render free blocks SMTP ports 465/587);
-  sender = `SMTP_FROM_EMAIL`, must be verified in Brevo. Verify pop-up redesign `b3dfc18` (not reviewed yet).
-- **Reviewed:** branch head = the commit that records this line (docs only on top of `8db1ee7`); audit in the phase 04 doc. Owner sends `/push`.
+- **Brevo email (`1412e46`, reviewed):** `BREVO_API_KEY` sends mail over HTTPS (Render free blocks SMTP ports 465/587);
+  sender = `SMTP_FROM_EMAIL`, must be verified in Brevo. Verify pop-up redesign `b3dfc18` (reviewed).
+- **Reviewed:** branch head = the commit that records this line (docs only on top of `1412e46`); audit in the phase 04 doc. Owner sends `/push`.
 - **Next step:** owner tests login, booking and admin approval on the live site; then the rest of the phase 04 review.
 - **Open questions:** Admin settings live inside the website content JSON (no migration); a small settings table would
   avoid edit conflicts with the Website editor. Sidebar collapse state is not remembered across reloads.
