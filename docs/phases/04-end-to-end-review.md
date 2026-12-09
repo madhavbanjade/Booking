@@ -21,3 +21,9 @@ Review covers `6575100..` the branch head given to the owner at push time: deplo
 
 Not yet checked: a real login, booking and admin approval on the live site (needs the owner's credentials); Figma comparison,
 keyboard pass and measured performance from the phase plan. Banner photos are fixed in code, not editable in the admin.
+
+Follow-up `2b6176e` (reviewed): on phones the sticky "Book a service" bar is hidden at the top of every page (the hero
+has its own button) and slides up after 32px of scroll, using the header's existing scroll state. Hidden state uses
+`visibility`, so it is out of the tab order and the accessibility tree; reduced motion turns the slide off. Desktop
+unaffected (bar is phone-only). Checked at 390px locally and live: hidden at top, shown after scroll, hidden again at top.
+ESLint clean. Note: a page too short to scroll 32px never shows the bar; the menu and hero still offer booking.

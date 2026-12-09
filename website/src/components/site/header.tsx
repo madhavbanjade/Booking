@@ -137,7 +137,8 @@ export function SiteHeader({ identity }: {
           </button>
         </div>
       </header>
-      <div className="site-mobile-booking">
+      {/* Hidden at the top, where the hero has its own "Book a service"; slides up once the visitor scrolls. */}
+      <div className={scrolled ? "site-mobile-booking is-visible" : "site-mobile-booking"}>
         <Button asChild size="lg" className="w-full">
           <BookingLink href="/bookings">
             <CalendarCheck aria-hidden /> Book a service
