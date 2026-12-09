@@ -460,8 +460,14 @@
 .auth-switch { margin-top: var(--space-6); color: var(--color-muted); font-size: var(--text-sm); text-align: center; }
 .auth-switch button { color: var(--color-ink); font-weight: var(--weight-semibold); cursor: pointer; }
 .auth-switch button:hover { text-decoration: underline; }
-.verify-dialog { width: min(620px, 100%); padding: var(--space-10); }
+/* Same layout at every size: icon, centred text, two equal buttons (stacked on phones). */
+.verify-dialog { justify-items: center; width: min(520px, 100%); max-height: calc(100dvh - 48px); overflow-y: auto; padding: var(--space-10); text-align: center; }
 .verify-dialog h2 { font-size: var(--text-2xl); }
+.verify-dialog .site-description { max-width: 40ch; }
+.verify-email { display: block; margin-block: var(--space-1); color: var(--color-ink); font-size: var(--text-sm); overflow-wrap: anywhere; }
+.verify-icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--color-accent-soft); color: var(--color-accent-text); }
+.verify-dialog .site-account-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; margin-top: var(--space-2); }
+.verify-dialog .site-account-actions [data-slot="button"] { width: 100%; }
 
 /* ── Loading: page-shaped skeleton with the BuildCo mark assembling itself ── */
 #site-main { min-height: 100svh; } /* the footer stays below the fold while a page loads */
@@ -641,7 +647,8 @@
   .site-header-label { display: none; }
   .auth-dialog { padding: var(--space-6) var(--space-5) var(--space-8); }
   .auth-head { margin-bottom: var(--space-6); }
-  .verify-dialog { padding: var(--space-6); }
+  .verify-dialog { padding: var(--space-8) var(--space-6); }
+  .verify-dialog .site-account-actions { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (hover: none) {
