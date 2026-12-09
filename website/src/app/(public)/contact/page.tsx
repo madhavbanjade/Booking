@@ -28,7 +28,7 @@ async function ContactContent() {
 
   return (
     <>
-      <PageBanner copy={copy.contact} />
+      <PageBanner copy={copy.contact} image="/images/home-exterior.webp" />
       <section className="site-section">
         <div className="site-container site-contact-grid">
           <div>

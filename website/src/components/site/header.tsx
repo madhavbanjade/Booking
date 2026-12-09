@@ -1,14 +1,15 @@
 "use client";
 
-import { CalendarCheck, LogIn, LogOut, Menu, X } from "lucide-react";
+import { ArrowUpRight, CalendarCheck, LogIn, LogOut, Mail, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { Button } from "@/src/components/ui/button";
 import type { SiteIdentity } from "@/src/lib/website";
 import { fetchAPI } from "@/src/utils/apiService";
 import { AUTH_EVENT, BookingLink } from "./auth-modal";
+import { phoneHref } from "./presentation";
 
 const links = [
   { label: "Home", href: "/" },
@@ -17,13 +18,16 @@ const links = [
   { label: "Inquiry", href: "/contact" },
 ];
 
-export function SiteHeader({ identity }: { identity: Pick<SiteIdentity, "name" | "initials" | "logo_url"> }) {
+export function SiteHeader({ identity }: {
+  identity: Pick<SiteIdentity, "name" | "initials" | "logo_url" | "phone" | "email">;
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
   const [signedIn, setSignedIn] = useState(false);
   const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const close = () => setMenuOpen(false);
 
   // Header shows "Sign out" instead of "Log in" while a session exists.
   useEffect(() => {
@@ -47,32 +51,59 @@ export function SiteHeader({ identity }: { identity: Pick<SiteIdentity, "name" |
     return () => window.removeEventListener("scroll", checkScroll);
   }, []);
 
+  // The phone menu covers the page: keep the page behind it from scrolling, and let Escape close it.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setMenuOpen(false);
+    document.documentElement.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.documentElement.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
+
+  const headerClass = "site-header" + (scrolled ? " is-solid" : "") + (menuOpen ? " is-menu" : "");
+
   return (
     <>
-      <header className={scrolled || menuOpen ? "site-header is-solid" : "site-header"}>
+      <header className={headerClass}>
         <div className="site-container site-header-row">
-          <Link href="/" className="site-brand" onClick={() => setMenuOpen(false)}>
+          <Link href="/" className="site-brand" onClick={close}>
             <Image src={identity.logo_url || "/brand/favicon.svg"} alt="" width={44} height={44} unoptimized />{identity.name}
           </Link>
-          <nav
-            id="site-navigation"
-            className={menuOpen ? "site-nav is-open" : "site-nav"}
-            aria-label="Main navigation"
-            onKeyDown={(event) => {
-              if (event.key === "Escape") setMenuOpen(false);
-            }}
-          >
+          <nav id="site-navigation" className={menuOpen ? "site-nav is-open" : "site-nav"} aria-label="Main navigation">
             <div className="site-nav-track">
-              {links.map((link) => (
+              {links.map((link, index) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   aria-current={isCurrent(link.href) ? "page" : undefined}
-                  onClick={() => setMenuOpen(false)}
+                  onClick={close}
+                  style={{ "--i": index } as CSSProperties}
                 >
+                  <span className="site-nav-index" aria-hidden>0{index + 1}</span>
                   {link.label}
+                  <ArrowUpRight className="site-nav-arrow" size={22} aria-hidden />
                 </Link>
               ))}
+            </div>
+            {/* Phone menu only: booking, account and contact sit under the links. */}
+            <div className="site-nav-extra">
+              <Button asChild size="lg">
+                <BookingLink href="/bookings" onClick={close}><CalendarCheck aria-hidden /> Book a service</BookingLink>
+              </Button>
+              {signedIn ? (
+                <Button variant="outline" size="lg" onClick={signOut}><LogOut aria-hidden /> Sign out</Button>
+              ) : (
+                <Button variant="outline" size="lg" asChild>
+                  <Link href={pathname + "?auth=login"} scroll={false} onClick={close}><LogIn aria-hidden /> Log in</Link>
+                </Button>
+              )}
+              <div className="site-nav-contact">
+                {identity.phone && <a href={phoneHref(identity.phone)}><Phone size={16} aria-hidden />{identity.phone}</a>}
+                {identity.email && <a href={"mailto:" + identity.email}><Mail size={16} aria-hidden />{identity.email}</a>}
+              </div>
             </div>
           </nav>
           <div className="site-header-actions">
@@ -82,13 +113,13 @@ export function SiteHeader({ identity }: { identity: Pick<SiteIdentity, "name" |
               </Button>
             ) : (
               <Button variant="outline" asChild>
-                <Link href={pathname + "?auth=login"} scroll={false} onClick={() => setMenuOpen(false)} aria-label="Log in">
+                <Link href={pathname + "?auth=login"} scroll={false} onClick={close} aria-label="Log in">
                   <LogIn aria-hidden /> <span className="site-header-label">Log in</span>
                 </Link>
               </Button>
             )}
             <Button asChild className="site-header-book">
-              <BookingLink href="/bookings" onClick={() => setMenuOpen(false)}>
+              <BookingLink href="/bookings" onClick={close}>
                 <CalendarCheck aria-hidden /> Book a service
               </BookingLink>
             </Button>
@@ -98,10 +129,11 @@ export function SiteHeader({ identity }: { identity: Pick<SiteIdentity, "name" |
             type="button"
             aria-controls="site-navigation"
             aria-expanded={menuOpen}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
             onClick={() => setMenuOpen(!menuOpen)}
           >
-            {menuOpen ? <X aria-hidden size={21} /> : <Menu aria-hidden size={21} />}
-            {menuOpen ? "Close" : "Menu"}
+            <span className="site-burger" aria-hidden><span /><span /><span /></span>
+            <span className="site-menu-word" aria-hidden>{menuOpen ? "Close" : "Menu"}</span>
           </button>
         </div>
       </header>

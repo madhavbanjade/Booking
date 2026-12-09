@@ -88,8 +88,28 @@
 .site-nav-track > a[aria-current="page"]::after { transform: scaleX(1); opacity: 1; }
 .site-nav-track > a:focus-visible { border-radius: var(--radius-sm); }
 .site-header-actions { display: flex; align-items: center; gap: var(--space-3); }
-.site-menu-toggle, .site-mobile-booking { display: none; }
-.site-menu-toggle { align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-1); font-size: var(--text-md); font-weight: var(--weight-semibold); cursor: pointer; }
+.site-menu-toggle, .site-mobile-booking, .site-nav-index, .site-nav-arrow, .site-nav-extra { display: none; }
+/* Menu button: an orange pill whose three uneven bars fold into an X. */
+.site-menu-toggle {
+  align-items: center; gap: var(--space-2); height: 42px; padding: 0 var(--space-4) 0 var(--space-3);
+  border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink);
+  font-size: var(--text-sm); font-weight: var(--weight-bold); cursor: pointer;
+  transition: background-color var(--dur-micro), transform var(--dur-micro);
+}
+.site-menu-toggle:hover { background: var(--color-accent-hover); }
+.site-menu-toggle:active { transform: scale(.96); }
+.site-burger { position: relative; display: block; width: 20px; height: 14px; }
+.site-burger > span {
+  position: absolute; left: 0; height: 2px; border-radius: var(--radius-pill); background: currentColor;
+  transition: transform var(--dur-long) var(--ease-out), width var(--dur-long) var(--ease-out), opacity var(--dur-short);
+}
+.site-burger > span:nth-child(1) { top: 0; width: 100%; }
+.site-burger > span:nth-child(2) { top: 6px; width: 70%; }
+.site-burger > span:nth-child(3) { top: 12px; width: 45%; }
+.site-menu-toggle:hover .site-burger > span { width: 100%; }
+.site-menu-toggle[aria-expanded="true"] .site-burger > span:nth-child(1) { width: 100%; transform: translateY(6px) rotate(45deg); }
+.site-menu-toggle[aria-expanded="true"] .site-burger > span:nth-child(2) { opacity: 0; transform: translateX(-8px); }
+.site-menu-toggle[aria-expanded="true"] .site-burger > span:nth-child(3) { width: 100%; transform: translateY(-6px) rotate(-45deg); }
 /* Light/dark switch: one icon visible per mode, decided here so server and client markup match. */
 
 /* ── Shared text pieces ── */
@@ -517,19 +537,44 @@
 @media (max-width: 768px) {
   .site-header-row { min-height: 68px; }
   .site-menu-toggle { display: inline-flex; }
-  .site-nav { display: none; }
-  .site-nav.is-open {
-    position: absolute; inset: 100% 0 auto;
-    display: grid; gap: var(--space-4);
-    max-height: calc(100dvh - 68px); overflow: auto;
-    padding: var(--space-4) var(--space-6) var(--space-6);
-    background: var(--color-paper-2); color: var(--color-ink);
-    box-shadow: var(--shadow-md);
+  /* Solid header on phones: page text never shows through it. */
+  .site-header.is-solid { background: var(--color-paper-2); }
+  .site-header.is-menu { background: var(--color-band); color: var(--color-on-band); box-shadow: none; --color-focus: var(--color-focus-on-band); }
+  .site-header.is-menu .site-header-actions { visibility: hidden; }
+  .site-header.is-menu ~ .site-mobile-booking { display: none; }
+
+  /* Full-screen menu: navy panel, big numbered links that rise in one after another. */
+  .site-header-row > .site-nav {
+    position: fixed; inset: 68px 0 0;
+    display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; gap: var(--space-8);
+    padding: var(--space-6) var(--gutter) max(var(--space-6), env(safe-area-inset-bottom));
+    overflow-y: auto; overscroll-behavior: contain;
+    background: var(--color-band); color: var(--color-on-band);
+    visibility: hidden; opacity: 0; transform: translateY(-16px);
+    transition: opacity var(--dur-short), transform var(--dur-long) var(--ease-out), visibility 0s var(--dur-long);
   }
-  .site-nav-track { display: grid; gap: var(--space-4); }
-  .site-nav-track > a { justify-self: start; padding-block: var(--space-1); font-size: var(--text-lg); opacity: 1; }
-  .site-nav-track > a[aria-current="page"] { color: var(--color-accent-text); }
+  .site-header-row > .site-nav.is-open { visibility: visible; opacity: 1; transform: none; transition: opacity var(--dur-short), transform var(--dur-long) var(--ease-out); }
+  .site-nav-track { display: grid; gap: 0; }
+  .site-nav-track > a {
+    display: flex; align-items: center; gap: var(--space-4);
+    padding: var(--space-5) 0; border-bottom: 1px solid var(--color-band-rule);
+    font-family: var(--font-display); font-size: var(--text-2xl); font-stretch: var(--display-stretch);
+    font-weight: var(--weight-bold); letter-spacing: var(--tracking-display); opacity: 1;
+  }
+  .site-nav.is-open .site-nav-track > a { animation: site-nav-in var(--dur-long) var(--ease-out) both; animation-delay: calc(var(--i, 0) * 60ms + 80ms); }
   .site-nav-track > a::after { display: none; }
+  .site-nav-index { display: inline; min-width: 2ch; color: var(--color-on-band-muted); font-family: var(--font-mono); font-size: var(--text-xs); font-weight: var(--weight-medium); letter-spacing: 0; }
+  .site-nav-arrow { display: block; margin-left: auto; color: var(--color-on-band-muted); transition: transform var(--dur-short) var(--ease-out); }
+  .site-nav-track > a:active .site-nav-arrow { transform: translate(3px, -3px); }
+  .site-nav-track > a[aria-current="page"] { color: var(--color-accent); }
+  .site-nav-track > a[aria-current="page"] .site-nav-index, .site-nav-track > a[aria-current="page"] .site-nav-arrow { color: var(--color-accent); }
+  .site-nav-extra { display: grid; gap: var(--space-3); }
+  .site-nav.is-open .site-nav-extra { animation: site-nav-in var(--dur-long) 360ms var(--ease-out) both; }
+  .site-nav-extra [data-slot="button"] { width: 100%; }
+  .site-nav-extra [data-slot="button"]:nth-child(2) { border-color: var(--color-band-rule); background: transparent; color: var(--color-on-band); }
+  .site-nav-contact { display: grid; gap: var(--space-2); margin-top: var(--space-3); padding-top: var(--space-5); border-top: 1px solid var(--color-band-rule); }
+  .site-nav-contact a { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--color-on-band-muted); font-size: var(--text-sm); text-decoration: none; overflow-wrap: anywhere; }
+  .site-nav-contact svg { flex: none; color: var(--color-accent); }
   .site-header-actions { margin-left: auto; gap: var(--space-2); }
   .site-header-actions [data-slot="button"] { height: 40px; padding-inline: var(--space-3); }
   .site-header-book { display: none; } /* phones use the fixed bottom "Book a service" bar */
@@ -537,12 +582,24 @@
   .buildco-site { padding-bottom: 64px; background: var(--color-band); }
   .buildco-site > main { background: var(--color-paper); }
   .site-section { padding-block: var(--space-16); }
-  .site-home-hero { min-height: 0; padding: 104px 0 var(--space-12); }
+  /* Phone heroes: the photo shows at the top, the text sits low on a darker fade. */
+  .site-home-hero { align-items: end; min-height: min(760px, 100svh); padding: 128px 0 var(--space-12); }
+  .site-home-background::after, .site-banner-media::after {
+    background: linear-gradient(180deg,
+      color-mix(in srgb, var(--color-band) 30%, transparent),
+      color-mix(in srgb, var(--color-band) 62%, transparent) 45%,
+      color-mix(in srgb, var(--color-band) 96%, transparent));
+  }
   .site-home-grid, .site-home-about, .site-about-story, .site-contact-grid, .site-faq, .site-service-detail, .site-section-heading.is-split { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
   .site-home-photos, .site-scroll-link { display: none; }
   .site-home-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
   .site-home-metrics { gap: var(--space-5); margin-top: var(--space-8); }
-  .site-banner, .site-banner.with-photo, .site-banner.is-detail { min-height: 344px; padding: 112px 0 var(--space-10); }
+  .site-banner, .site-banner.with-photo, .site-banner.is-detail { align-items: end; min-height: 420px; padding: 128px 0 var(--space-10); }
+  .site-banner.is-detail { min-height: 480px; }
+  /* Filter chips: one swipeable row instead of ragged centred lines. */
+  .site-filters { flex-wrap: nowrap; justify-content: flex-start; margin-inline: calc(-1 * var(--gutter)); padding: var(--space-1) var(--gutter); overflow-x: auto; scrollbar-width: none; }
+  .site-filters::-webkit-scrollbar { display: none; }
+  .site-filters button { flex: none; }
   .site-about-collage { min-height: 0; aspect-ratio: 1.25; }
   .site-about-collage-back { aspect-ratio: 1.25; }
   .site-experience { left: 0; }
@@ -564,8 +621,15 @@
 
 @media (max-width: 480px) {
   .site-service-grid, .site-values-grid, .site-contact-name, .site-checklist, .site-work-grid { grid-template-columns: minmax(0, 1fr); }
-  .site-team-grid, .site-difference-grid { gap: var(--space-4) var(--space-3); }
-  .site-difference-card { padding: var(--space-4); }
+  .site-team-grid { gap: var(--space-4) var(--space-3); }
+  /* One card per row, icon beside the text, so headings never break mid-word. */
+  .site-difference-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .site-difference-card { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: var(--space-4); padding: var(--space-5); }
+  .site-difference-card .site-feature-icon { grid-row: span 2; }
+  .site-difference-card h3 { margin-top: 0; }
+  .site-experience { width: 124px; padding: var(--space-4); }
+  .site-experience strong { font-size: var(--text-2xl); }
+  .site-nav-track > a { font-size: var(--text-xl); padding-block: var(--space-4); }
   .site-work-tile:nth-child(n) { height: 208px; }
   .site-footer-grid { gap: var(--space-6); }
   .site-footer-end { margin-top: var(--space-8); }
@@ -579,8 +643,11 @@
   .site-work-caption, .site-work-expand { opacity: 1; }
 }
 
+@keyframes site-nav-in { from { opacity: 0; transform: translateY(14px); } }
+
 @media (prefers-reduced-motion: reduce) {
-  .site-header, .site-team-overlay, .site-work-caption, .site-nav-track > a::after, .site-questions summary svg { transition: none; }
+  .site-nav, .site-nav-track > a, .site-nav-extra, .site-burger > span, .site-menu-toggle { transition: none !important; animation: none !important; }
+  .site-header,.site-team-overlay, .site-work-caption, .site-nav-track > a::after, .site-questions summary svg { transition: none; }
   .site-skeleton span::after { animation: none; }
   .site-404-copy { animation: none; }
 }

@@ -48,6 +48,7 @@ export function PageBanner({ copy, image, detail = false }: {
   image?: string | null;
   detail?: boolean;
 }) {
+  image ||= "/images/hero-golden-hour.webp"; // every page hero gets a photo; pages pass their own where it fits
   return (
     <section className={"site-banner" + (image ? " with-photo" : "") + (detail ? " is-detail" : "")}>
       {image && <div className="site-banner-media"><SiteImage alt="" src={image} sizes="100vw" eager /></div>}

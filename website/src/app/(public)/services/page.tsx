@@ -19,7 +19,7 @@ async function ServicesContent() {
 
   return (
     <>
-      <PageBanner copy={website.data.sections.services} />
+      <PageBanner copy={website.data.sections.services} image="/images/project-extension.webp" />
       <section className="site-section" aria-label="Services">
         <div className="site-container">
           {catalog.success ? <ServiceCatalog services={catalog.data} labels={website.data.filters.services} /> : (
