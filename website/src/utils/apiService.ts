@@ -1,5 +1,10 @@
 // Small client for the FastAPI backend. Set NEXT_PUBLIC_API_URL in .env.local for production.
-export const API_BASE = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/+$/, "");
+// Server code calls the API directly (API_URL); the browser may use the same-origin /api proxy (NEXT_PUBLIC_API_URL=/api).
+export const API_BASE = (
+  (typeof window === "undefined" ? process.env.API_URL : undefined)
+  ?? process.env.NEXT_PUBLIC_API_URL
+  ?? "http://localhost:8000"
+).replace(/\/+$/, "");
 
 export type APIResponse<T> =
   | { success: true; data: T; error: null }

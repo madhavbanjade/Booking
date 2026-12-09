@@ -1,0 +1,8 @@
+# Vercel CLI uploads from the repo root (apps import ../shared). Never upload the backend or any secrets.
+backend/
+.git/
+**/node_modules/
+**/.next/
+**/.env*
+!**/.env.example
+.hallmark/
